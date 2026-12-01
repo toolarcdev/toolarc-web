@@ -56,8 +56,9 @@ PCのブラウザ上で録音・文字起こし・AI要約を使えます。音�
 
 **対面の会話なら、対応するスマートフォン1台で録音から文字起こしまでできます**。PCでも、内蔵マイクか接続した外付けマイクがあれば、周囲の会話を録音できます。音声だけを文字にしたい場合、動画を撮影したり、専用レコーダーを購入したりする必要はありません。
 
-Nottaと連携して使える録音機器「Notta Memo」もあります。本体を購入して対象のアカウントに連携すると、月600分の文字起こしを追加料金なしで使える「Nottaハードウェアプラン」が付きます。\
-[Notta Memoの公式商品ページ](affiliate:notta-memo:text-product-memo)
+Nottaと連携して使える録音機器「Notta Memo」もあります。本体を購入して対象のアカウントに連携すると、月600分の文字起こしを追加料金なしで使える「Nottaハードウェアプラン」が付きます。
+
+<!-- internal-card:/blog/notta-memo-plan-guide|会議を録音して文字起こしする方法｜Notta Memoの使い方と料金 -->
 
 ### 対応する端末・OS・ブラウザを確認する
 
@@ -263,8 +264,9 @@ App StoreやGoogle Play経由ではWeb版と価格が異なる場合がありま
 
 ## 録音用の機器も検討したい場合
 
-Nottaと連携して使える録音機器「Notta Memo」もあります。本体を購入して対象のアカウントに連携すると、月600分の文字起こしを追加料金なしで使える「Nottaハードウェアプラン」が付きます。\
-[Notta Memoの公式商品ページ](affiliate:notta-memo:text-product-memo)
+本体ボタンで録音を始めたい場合は、Notta Memoの使い方と、スマホで録音する場合との費用の違いを確認してください。
+
+<!-- internal-card:/blog/notta-memo-plan-guide|会議を録音して文字起こしする方法｜Notta Memoの使い方と料金 -->
 
 文字起こしや要約を、議事録・報告書へ整えたい場合は、[ChatGPTとClaudeのビジネス文書作成の比較](/blog/chatgpt-claude-business-writing-comparison)で、文章をまとめる用途の違いも確認できます。
 
