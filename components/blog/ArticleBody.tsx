@@ -2,6 +2,7 @@
 
 import { Fragment } from "react";
 import { AiOutputScroll } from "@/components/blog/AiOutputScroll";
+import { ArticleDisclosure } from "@/components/blog/ArticleDisclosure";
 import { EmbedRenderer } from "@/components/blog/EmbedRenderer";
 import { InternalLinkCard } from "@/components/blog/InternalLinkCard";
 import { MarkdownArticle } from "@/components/blog/MarkdownArticle";
@@ -14,6 +15,7 @@ import { splitInternalCardSections } from "@/lib/blog/split-internal-card-sectio
 import { splitScrollSections } from "@/lib/blog/split-scroll-sections";
 import { splitMarkedMarkdown } from "@/lib/blog/split-marked-markdown";
 import { splitArticleNotes } from "@/lib/blog/article-notes";
+import { splitArticleDisclosures } from "@/lib/blog/article-disclosures";
 import styles from "./ArticlePage.module.css";
 import type { BlogSlug } from "@/lib/blog/posts";
 
@@ -107,14 +109,28 @@ function renderMarkdownWithEmbeds(
       );
     }
 
+    // Parse the disclosure before a card can separate its opening and closing markers.
+    const chunks = variant === "hands-on"
+      ? [{ kind: "markdown" as const, body: segment.content }]
+      : splitArticleDisclosures(segment.content);
+
     return (
       <div key={`${keyPrefix}-embed-md-${index}`}>
-        {renderInternalCardSegments(
-          segment.content,
-          imageBasePath,
-          `${keyPrefix}-${index}`,
-          variant,
-        )}
+        {chunks.map((chunk, chunkIndex) => {
+          const chunkKey = `${keyPrefix}-${index}-${chunkIndex}`;
+          const body = renderInternalCardSegments(chunk.body, imageBasePath, chunkKey, variant);
+          if (chunk.kind === "markdown") {
+            return <Fragment key={chunkKey}>{body}</Fragment>;
+          }
+          return (
+            <ArticleDisclosure
+              key={chunkKey}
+              heading={<MarkdownArticle content={chunk.heading} imageBasePath={imageBasePath} />}
+            >
+              {body}
+            </ArticleDisclosure>
+          );
+        })}
       </div>
     );
   });
