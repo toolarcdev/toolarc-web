@@ -194,15 +194,21 @@
   white-space: nowrap;
 }
 
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 */
-.page .calculationTable :global(.article-table-wrap) {
-  max-width: 36rem;
+.page :is(.calculationTable, .recommendations) :global(.article-table-wrap) {
   border: 0;
 }
 
-.page .calculationTable :global(.article-table) {
+.page :is(.calculationTable, .recommendations) :global(.article-table) {
   min-width: 0;
   background: transparent;
+}
+
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 */
+.page .calculationTable :global(.article-table-wrap) {
+  max-width: 36rem;
+}
+
+.page .calculationTable :global(.article-table) {
   font-variant-numeric: tabular-nums;
 }
 
@@ -312,18 +318,18 @@
 }
 
 .page .notes,
-.page .notes :global(.article),
-.page .notes :global(.article-p),
+.page .notes :is(:global(.article), :global(.article-p)),
 .page .articleAdLabel {
   color: var(--article-muted);
-  font-size: var(--article-note-font-size);
-  line-height: 1.7;
 }
 
 .page :global(.article-figcaption) {
   font-size: var(--article-note-font-size);
 }
 
+.page .notes,
+.page .notes :is(:global(.article), :global(.article-p)),
+.page .articleAdLabel,
 .page .smallPrint :global(.article-p) {
   font-size: var(--article-note-font-size);
   line-height: 1.7;
@@ -373,15 +379,12 @@
 .page .recommendations :global(.article-table-wrap) {
   margin-block: 24px;
   overflow: visible;
-  border: 0;
   background: transparent;
 }
 
 .page .recommendations :global(.article-table) {
   width: 100%;
   table-layout: fixed;
-  min-width: 0;
-  background: transparent;
   font-size: 14px;
 }
 
