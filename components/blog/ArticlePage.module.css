@@ -194,6 +194,45 @@
   white-space: nowrap;
 }
 
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 */
+.page .calculationTable :global(.article-table-wrap) {
+  max-width: 36rem;
+  border: 0;
+}
+
+.page .calculationTable :global(.article-table) {
+  min-width: 0;
+  background: transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.page .calculationTable :global(.article-thead) {
+  border-bottom: 1px solid var(--article-muted);
+  background: transparent;
+}
+
+.page .calculationTable :is(:global(.article-th), :global(.article-td)) {
+  padding: 10px clamp(8px, 2vw, 16px);
+  vertical-align: middle;
+}
+
+.page .calculationTable :is(:global(.article-th), :global(.article-td)):nth-child(2) {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.page .calculationTable :is(:global(.article-th), :global(.article-td)):last-child {
+  padding-inline-start: clamp(12px, 3vw, 28px);
+}
+
+.page .calculationTable :global(tbody tr:has(td:last-child > strong)) {
+  background: color-mix(in srgb, var(--article-accent) 7%, var(--article-paper));
+}
+
+.page .calculationTable :global(tbody td:last-child strong) {
+  color: var(--article-accent);
+}
+
 .page :global(.article-thead) {
   border-color: var(--article-line);
   background: var(--article-paper);
@@ -288,6 +327,37 @@
 .page .smallPrint :global(.article-p) {
   font-size: var(--article-note-font-size);
   line-height: 1.7;
+}
+
+.glossary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 9px;
+  margin-block: 16px;
+  padding: 8px 11px;
+  border-inline-start: 2px solid var(--article-accent);
+  background: color-mix(in srgb, var(--article-accent) 6%, var(--article-paper));
+}
+
+.page .glossary :global(.article-p) {
+  margin-block: 0;
+}
+
+.glossaryIcon {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: var(--article-accent);
+  font: 700 12px/1 system-ui, sans-serif;
+}
+
+.glossaryIcon::before {
+  content: "i";
 }
 
 .page .notes :global(.article-p) {

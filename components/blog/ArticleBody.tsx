@@ -26,6 +26,11 @@ type ArticleBodyProps = {
   variant?: "default" | "hands-on";
 };
 
+type ArticleBodyBlock = {
+  body: string;
+  style?: "smallPrint" | "glossary" | "calculationTable";
+};
+
 function renderAffiliateSegments(
   content: string,
   imageBasePath: string,
@@ -197,7 +202,17 @@ export function ArticleBody({
         const rendered = splitMarkedMarkdown(chunk.body, "article-recommendations").map((part, partIndex) => (
           <div key={partIndex} className={part.kind === "marked" ? styles.recommendations : undefined}>
             {splitMarkedMarkdown(part.body, "article-summary-table").map((section, sectionIndex) => {
-              const sectionContent = splitMarkedMarkdown(section.body, "article-small-print").map((block, blockIndex) => {
+              const blocks = splitMarkedMarkdown(section.body, "article-small-print").flatMap<ArticleBodyBlock>((block) => {
+                if (block.kind === "marked") return [{ body: block.body, style: "smallPrint" }];
+                return splitMarkedMarkdown(block.body, "article-glossary").flatMap<ArticleBodyBlock>((note) => {
+                  if (note.kind === "marked") return [{ body: note.body, style: "glossary" }];
+                  return splitMarkedMarkdown(note.body, "article-calculation-table").map((table) => ({
+                    body: table.body,
+                    style: table.kind === "marked" ? "calculationTable" : undefined,
+                  }));
+                });
+              });
+              const sectionContent = blocks.map((block, blockIndex) => {
                 const blockContent = renderScrollAwareContent(
                   block.body,
                   imageBasePath,
@@ -205,8 +220,16 @@ export function ArticleBody({
                   slug,
                   variant,
                 );
-                return block.kind === "marked" ? (
-                  <div key={blockIndex} className={styles.smallPrint}>{blockContent}</div>
+                if (block.style === "glossary") {
+                  return (
+                    <aside key={blockIndex} className={`${styles.smallPrint} ${styles.glossary}`} aria-label="用語解説">
+                      <span className={styles.glossaryIcon} aria-hidden="true" />
+                      <div>{blockContent}</div>
+                    </aside>
+                  );
+                }
+                return block.style ? (
+                  <div key={blockIndex} className={styles[block.style]}>{blockContent}</div>
                 ) : (
                   <Fragment key={blockIndex}>{blockContent}</Fragment>
                 );

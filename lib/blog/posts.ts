@@ -17,6 +17,14 @@ import type { BlogPostMeta } from "./types";
  * 3. 下記に1件追加
  */
 export const blogPosts = {
+  "chatgpt-excel-formula": {
+    contentId: "06-chatgpt-how-to",
+    markdownFile: "004-chatgpt-excel-formula.md",
+    imageBasePath: "/images/blog/chatgpt-excel-formula",
+    publishedAt: "2026-12-09",
+    ogImage: "default-og.png",
+    category: "ai-workflow",
+  },
   "notta-memo-plan-guide": {
     contentId: "23-ai-transcription",
     markdownFile: "003-notta-memo-plan-guide.md",

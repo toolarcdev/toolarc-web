@@ -71,11 +71,12 @@ function resolveImageSrc(src: string | undefined, imageBasePath: string): string
   return `${imageBasePath}/${src}`;
 }
 
-/** 本文幅いっぱいだと不自然に見えるスクリーンショット（ファイル名で判定） */
+/** 本文幅いっぱいだと大きすぎる記事画像（ファイル名で判定） */
 const COMPACT_IMAGE_FILES = new Set([
   "02-example-source-claude.png",
   "cursor-task-models-2026-07.png",
   "cursor-task-models-2026-08.png",
+  "excel-formula-summary.png",
 ]);
 
 /** 画像ごとの alt / キャプション（読者向けの説明） */
