@@ -4,14 +4,14 @@ description: >-
   Creates ToolArc article source.md (design outline only) in the Obsidian Daily
   folder after a required 新規記事インプット file input-{slug}.md in the same day
   folder: personas, Output Contract, new-article exception gate, cannibal
-  boundaries, evidence bar, Claude.ai article-diff only (common constraints
+  boundaries, evidence bar, article-specific handoff (optional Claude constraints
   live in references/claude-ai-draft-constraints.md), and handoff notes for
   ④/①. Use when the user asks for source.md作成, 構成正本, 記事のsource, slot ⑤
   source, 新規記事インプット, input-{slug}, or 新規公開の例外ゲート用source. Not for
   writing article body drafts, posts.ts, publish, L1 review, or PR.
 ---
 
-Last Updated: 2026-12-13 05:09
+Last Updated: 2026-12-13 05:54
 
 # create-source-md（source.md 構成正本）
 
@@ -35,13 +35,13 @@ Skill = 手順。記事の文体・SEO・Output Contract の**基準本文は再
 新規記事インプット（Codexが必須6と正本の品質確認を実施。不足する判断だけ人に確認）
   → 本 Skill（上位モデル1回・Fable 等）で source.md（ペルソナ・記事の仕事を Agent が確定。薄い出力）
   → source 人間ゲート（削らない）
-  → Codex初稿 → toolarc-ja-proseで全文編集 → L1（l1-review-article）
+  → 執筆担当の初稿 → Jev評価 → 必要な修正とJev再評価
   → 人間の原稿確認 → ① publish-article（マージは対象PRへの別承認）
   任意：Claude.aiを使う場合だけ共通制約＋sourceを渡す
 ```
 
 - **やらない**: Auto 等で「source 用プロンプト」を別途生成してから本 Skill を走らせる二重 Produce
-- **モデル**: source はやり直しコスト大 → 上位 tier（`model-selection-quality-first`）。L1・人間ゲートは cost 削減対象外
+- **モデル**: source はやり直しコスト大 → 上位 tier（`model-selection-quality-first`）。Jev評価・人間ゲートは cost 削減対象外
 - **出力の薄さ**: 共通 Claude 制約・writing-rules 全文要約を source に埋め込まない。ゲート通過済は短文化。骨格は箇条（初稿級に膨らませない）。文字数の上限ノルマは設けない（施策は重複・定型の削減）
 - 親はinput・sourceの作成や修正を委任する前にVaultの `09_article-source/999-agent/input-source-feedback-workflow.md` と関連事例を読み、承認根拠・最新の指摘・照合点を担当に渡す。提出前に同ノートに沿い、検索意図・価値・収益方針がタイトル・冒頭・本文・CTAに反映されたか照合する。不足は担当へ戻し、企画変更は差分を人間に確認する。sourceの根拠・適用範囲・CTAは本文着手前に人間が確認する。
 
@@ -62,13 +62,13 @@ D:\ObsidianVault\Vault\01_Daily\{YYMM}\{YYMMDD}\source-{slug}.md  ← source.md�
 - **チャット貼付のみのインプットは不可**。必ず当日フォルダに `input-{slug}.md` を置いてから source を作る
 - slug が依頼・固定台帳・inbox・**`input-{slug}.md`** に明示されていれば**その値を正本**とし、別slugを提案・置換しない
 
-## 新規記事インプット（必須・欠けたら作成しない）
+## 新規記事インプット（source作成前に確認）
 
 正本スキーマ: [references/article-input.md](references/article-input.md)
 
 **ファイル**: `01_Daily/{YYMM}/{YYMMDD}/input-{slug}.md`（source と同フォルダ。必須）
 
-開始前に当該ファイルが存在し、次の**必須6**が埋まっていること。ファイル無し・必須欠け → 質問して**止める**（推測で埋めない）。ユーザーが口頭／チャットで渡した場合は、先に `input-{slug}.md` を当日フォルダへ書いてから本 Skill の source 作成に進む。
+開始前に当該ファイルが存在し、次の**必須6**と正本の「新しいinputの品質確認」を満たしていること。ファイル無し・必須項目や判断材料が不足 → 企画担当が既存の指示・キュー・出典から分かる情報を集め、inputを準備する。方向・根拠・収益・範囲を変える不足だけ質問して止める。未確認の事実は創作しない。ユーザーが口頭／チャットで渡した場合は、先に `input-{slug}.md` を当日フォルダへ書き、承認を確認してから設計する。
 
 | # | 必須項目 | 備考 |
 |---|----------|------|
@@ -78,6 +78,8 @@ D:\ObsidianVault\Vault\01_Daily\{YYMM}\{YYMMDD}\source-{slug}.md  ← source.md�
 | 4 | 隣記事境界（1〜3本） | slug → 委譲／触らない |
 | 5 | 根拠の種 | 公式URL／実測メモ／「実測なし・公式準拠」＋断定禁止 |
 | 6 | 収益導線方針 | しない／末尾1本／直アフィ案件名 等。空にしない |
+
+inputまでの依頼では企画担当が保存と確認まで行う。source担当は承認済みinputを使う。未承認なら設計を待ち、承認済みの企画は変更点がない限り再審査しない。
 
 **新規記事インプットに含めない**
 
@@ -91,29 +93,31 @@ D:\ObsidianVault\Vault\01_Daily\{YYMM}\{YYMMDD}\source-{slug}.md  ← source.md�
 
 | 担当 | 内容 |
 |------|------|
-| **人（インプット）** | 必須6＋任意。任意でペルソナ・記事の仕事の**案**を書いてよい（既読軸は不可。`article-input.md`）。根拠・境界・導線・戦略制約は推測禁止 |
+| **Codex（インプット準備）** | 既存資料から必須6を保存し、正本の品質確認を行う。不足する判断だけ人に確認。任意項目も準備可。任意でペルソナ・記事の仕事の**案**を書いてよい（既読軸は不可。`article-input.md`）。根拠・境界・導線・戦略制約は推測禁止 |
 | **Agent（本 Skill）** | ペルソナ2〜3・記事の仕事を**確定**（インプットに案があれば材料。既読軸なら立て直す。無ければ立てる）。Output Contract、H2（箇条）、ゲート文案（通過済は短文）、**Claude は記事差分のみ** |
 | **人（source ゲート）** | ペルソナ充足・CTA違和感・根拠が創作になっていないか・境界漏れ |
-| **人（Claude Project）** | `claude-ai-draft-constraints.md` をアップロード／知識登録（Agent は repo 側正本を更新するのみ） |
+| **人（任意のClaude Project利用時のみ）** | `claude-ai-draft-constraints.md` をアップロード／知識登録（Agent は repo 側正本を更新するのみ） |
 
 ## 手順
 
 開始時: `Get-Date -Format "yyyy-MM-dd HH:mm"` → frontmatter `Last Updated` / 作成日時に使う（手入力・`user_info` 禁止）
 
-1. **`input-{slug}.md` を確認する**（無ければ作成を案内／チャット内容から書いて保存。必須6が欠ける → 質問して停止）
-2. **運用突合（品質外）**: 固定台帳に当該 slug があれば 恒久ID・状態を例外ゲート④／`queue` に反映。未掲載の新規なら掲載理由1行＋台帳登録が必要かをユーザーに確認
+inputの準備・修正、sourceの作成・修正を始める前に、Vault の `09_article-source/999-agent/input-source-feedback-workflow.md` を開き、今回の論点に関係する指摘と対応例を読む。保存後は同ノート「人に確認を出す前の照合」の該当項目を実ファイルで確認し、不足や過去の指摘と同じ問題は修正する。親には参照した事例と確認した見出し・文案・CTAを伝える。
+
+1. **`input-{slug}.md` を確認する**（無ければ既存資料から既知情報を集めて保存。正本の品質確認を実施し、不足する判断・事実だけ人に確認する）
+2. **運用突合（品質外）**: 固定台帳 に当該 slug があれば 恒久ID・状態 を例外ゲート④／`queue` に反映。未掲載の新規なら掲載理由1行＋キュー追記が必要かをユーザーに確認
 3. **正本を開く**（基準を本 Skill／source にコピーしない）
    - `writing-rules.md` の Output Contract・読者最優先・Frontmatter・仕様・免責を**読んで判断に使う**。source へ全文要約を埋め込まない
    - **`input-{slug}.md` を正として**境界・根拠・導線を使う。隣記事を毎回長文再論しない（表＋差分1〜3文）。ペルソナ・記事の仕事の案は材料
-4. **テンプレに沿って書く** — 骨格は [references/template.md](references/template.md)。見出し順はテンプレ準拠。空欄禁止（未確定は `note`／要確認）
+4. **テンプレに沿って書く** — 骨格は [references/template.md](references/template.md)。見出し順はテンプレ準拠。空欄禁止（未確定は `note`／要確認）。各節の理解目標、利用開始に必要な情報、比較から選択への結論、本文/記事末注記の配置は `writing-rules.md`「説明順と使い始める情報」「比較を読者の選択につなげる」「本文・キャプションと記事末注記」で確認し、記事固有の内容だけをsourceへ書く。
 5. **必須要素チェック**（下表すべて ✅ になるまで完了にしない）
-6. **完了報告**: ファイルパス（input＋source）／slug／例外ゲート4点の可否／④へ渡す1行（共通制約＋source）／①へ渡す1行／**source 人間ゲート待ち**である旨
+6. **完了報告**: ファイルパス（input＋source）／slug／例外ゲート4点の可否／本文担当へ渡す1行（確認済source→初稿→Jev評価→修正時は再評価）／①へ渡す1行／**source 人間ゲート待ち**である旨
 
 ## 必須要素チェック
 
 | # | 要素 | 合格条件 |
 |---|------|----------|
-| 0 | 新規記事インプット | 当日フォルダに `input-{slug}.md` があり必須6が埋まっている。チャットのみ・欠けたまま作成していない |
+| 0 | 新規記事インプット | 当日フォルダに `input-{slug}.md` があり、必須6と正本の品質確認を満たす |
 | 1 | 用途・スコープ禁止 | 冒頭で「構成のみ。本文初稿・posts.ts・公開・PR 禁止」と明示 |
 | 2 | プロパティ | `slug` / `status` / `type` / `site` / `queue`（キュー突合値） / `Last Updated` / related（固定台帳 等の `[[wikilink]]`） |
 | 3 | タイトル＋description案 | 公開時 title 案。description は **120〜160文字必須**（両端含む。①で Unicode 再実測）。`――` 禁止・区切りは `｜` または `：` |
@@ -129,7 +133,7 @@ D:\ObsidianVault\Vault\01_Daily\{YYMM}\{YYMMDD}\source-{slug}.md  ← source.md�
 | 13 | Hub／シリーズ所属 | contentFolder／series 候補を①メモに書く。インプットの所属と一致 |
 | 14 | note／要確認 | 未確認の断定禁止項目を箇条。免責へ反映する指示 |
 | 15 | Claude.ai 制約 | **共通は埋め込まない**。`claude-ai-draft-constraints.md` 参照の1行＋**記事差分のみ**（埋め済み Frontmatter 値・記事固有のやらないこと／画像・表の指示）。全文の文体・空句・句読点の再掲禁止 |
-| 16 | ④への依頼メモ | 短く: 構成どおり／確認する公式Docs／分量目安／L1へ。共通制約は Project 側前提と明記 |
+| 16 | 本文担当への依頼メモ | 短く: 確認済source／確認する公式Docs／初稿→Jev評価→修正時は再評価。Claude.ai利用時だけ共通制約の任意参照を明記 |
 | 17 | ①への公開メモ | contentFolder／series／Hub追記／description実測／免責日付＝Get-Date。**本ファイルでは実施しない** |
 | 18 | 公開面語彙メモ | **記事固有**のアンカー語と言い換え候補のみ（一般ルールは共通制約側） |
 
@@ -153,10 +157,10 @@ source 全体では **入口／地図／本編／専念** 等を**役割ラベ�
 
 ## Claude.ai 制約（外出し方針）
 
-- **共通**: [references/claude-ai-draft-constraints.md](references/claude-ai-draft-constraints.md) を正本とし、人が Claude.ai Project に読み込ませる
+- **任意のClaude.ai利用時のみ**: [references/claude-ai-draft-constraints.md](references/claude-ai-draft-constraints.md) を人が Claude.ai Project に読み込ませる。Codex主経路の必須条件にしない
 - **source**: 共通節を埋め込まない。記事差分（Frontmatter 埋め値・記事固有のやらないこと・表／画像の指示・語彙アンカー）のみ
 - writing-rules / llm-forbidden-phrases の**全文を source に要約コピーしない**（判断のため開くのは可）
-- ④の添付前提: **共通制約＋source**（「source のみ」は廃止）
+- 執筆担当は確認済sourceと記事正本を読み、初稿をJevの評価に渡す。Claude.aiを任意利用するときだけ共通制約＋sourceを添付する
 
 ## 収益記事のとき（追加）
 
@@ -171,10 +175,10 @@ source.md 作成完了（本文・公開はしない）。
 - input: <Vault path to input-{slug}.md>
 - path: <Vault path to source-{slug}.md>
 - slug: <slug>
-- 新規記事インプット: 必須6 充足（ファイル済）
+- 新規記事インプット: 必須6・品質確認 充足（ファイル済）
 - 新規公開の例外ゲート: 1既存URL / 2根拠 / 3カニバル / 4キュー = 通過 or 要確認
 - Claude: 共通制約は外出し（claude-ai-draft-constraints.md）。source は記事差分のみ
-- 次: source 人間ゲート → Claude.ai に共通制約＋source → ④初稿 → l1-review-article → publish-article
+- 次はsourceの人間確認 → 執筆担当 → Jev評価・修正後の再評価 → 人間の原稿確認 → publish-article。Claude.aiは任意。
 ```
 
 ## 参照

@@ -3,6 +3,8 @@ name: toolarc-ja-prose
 description: Rewrites and polishes ToolArc Japanese article prose by checking rhythm, paragraph density, empty LLM phrases, evidence boundaries, topic progression, and causal explanations. Use for 日本語文章の推敲, AI臭の軽減, 文体調整, 読み味改善, or article prose rewrites. Not for L1 approval, publishing, or changing revenue strategy.
 ---
 
+Last Updated: 2026-12-13 05:54
+
 # toolarc-ja-prose（ToolArc日本語推敲）
 
 意味・検索意図・導線を維持したまま、日本語の均質さを減らす **手順**。  
@@ -42,7 +44,7 @@ writing-rules の見出し・句読点節に従う（抽象ラベル単独を避
 
 ### 5. 最小差分で仕上げる
 
-良い具体例・実測・固有表現は残す。全文の均一な作り直し禁止。再確認は正本のチェック観点に従う。
+良い具体例・実測・固有表現は残す。全文を確認したうえで必要箇所を実際に編集し、編集済み原稿を保存する。全文を均一に作り直さない。初稿との差分・理由と、固定した内容の保持を照合し、編集済み原稿をJevの評価に渡す。
 
 ## 入れないもの
 

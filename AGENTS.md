@@ -1,6 +1,6 @@
 # ToolArc AGENTS Rules
 
-Last Updated: 2026-12-13 05:09
+Last Updated: 2026-12-13 05:54
 
 読者の理解と判断を助け、SEOを軸にアクセスと収益を伸ばす。3年以内に月収100万円を目指し、効果と工数で優先順位を決める。
 
@@ -16,8 +16,9 @@ Last Updated: 2026-12-13 05:09
 
 - 事業・記事の優先判断と新規条件は `docs/plan/phase-now.md`、サイト概要は `project-context.md`、週次KPIは `docs/seo-goals.md`、シリーズ負債は `debt-paydown-workflow.md`。
 - 新規記事は企画・source・原稿の各段階で人間の確認を受ける。既存記事の修正は採用範囲に限る。執筆は `writing-rules.md`、禁止表現と追記は `llm-forbidden-phrases.md`・`editorial-room-terms.md`、配置は `content-folders.md`。
-- 新規企画は `article_input_planner`、承認済みinputからの設計は `article_source_designer`、承認済みsourceの初稿・全文編集と採用済み既存記事の本文改稿は `article_body_writer` に委任する。アフィリエイトLPは `affiliate_lp_builder` が担当する。
-- 工程ごとに `create-source-md`、`toolarc-ja-prose`、`l1-review-article`、`publish-article` を直接読む。公開時は `.cursor/rules/article-publish.mdc`、画像は `blog-image-router`、収益記事は `revenue-article-template`。
+- 新規企画は `article_input_planner`、承認済みinputの設計は `article_source_designer`。Jev制作を指定した場合の担当はVaultの `jev-article-pilot-runbook.md` に従う。アフィリエイトLPは `affiliate_lp_builder` が担当する。
+- 記事品質の判断はJevに一任する。共有可能な資料だけを渡し、執筆・修正は `jev_article_writer`、根拠と未解決点の整理は `jev_article_editor`、修正後の再評価はJevが担う。親は承認範囲・版・受け渡し・記録を管理し、L1レビューも全文編集も行わない。Jev未確認なら品質判定は保留し、人間の原稿確認とマージ承認は別に扱う。
+- 企画・設計は `create-source-md`、公開は `publish-article` と `.cursor/rules/article-publish.mdc`、画像は `blog-image-router`、収益記事は `revenue-article-template`。`toolarc-ja-prose` と `l1-review-article` は各担当への明示依頼時だけ使う。
 - 案件は `affiliate-registry.md`、直アフィ可否は `lib/affiliate/policy.ts`。
 - 日次はVaultの `00-dashboard/daily-workflow.md` に従い、旧日次フローは起動しない。水曜週次は `weekly-intake` と `weekly-maintenance`。
 - 「カレンダー開いて」「カレンダー起動して」は `C:/projects/toolarc-task-calendar/README.md` の「Codexでカレンダーを開く」に従う。予定・進捗は同カレンダーで確認し、更新は同READMEのCLIを使う（予定日変更は同じサーバーの画面でも可）。完了条件・人間承認・観測基準日・対象期間・観測ロックを保持する。

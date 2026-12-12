@@ -1,8 +1,8 @@
 # ブログ画像の軽量化（正本）
 
-最終更新: 2026-08-07  
+最終更新: 2026-12-13 06:03
 用途: `public/images/blog/<imageBasePath>/` に置く PNG のサイズ最適化。生成・注釈の**後工程**。  
-関連: `generate-blog-image` 手順9 / `blog-image-router`（既存画像の軽量化） / `.cursor/rules/blog-image-tone.mdc`
+関連: `blog-image-router`（既存画像の軽量化） / `.cursor/rules/blog-image-tone.mdc`
 
 ## いつ使うか
 
@@ -30,7 +30,7 @@
 ## スクリプト
 
 ```bash
-node .cursor/skills/generate-blog-image/scripts/optimize-blog-png.cjs <png|dir> [--max-kb 400] [--max-width 1600] [--dry-run]
+node .cursor/skills/blog-image-router/scripts/optimize-blog-png.cjs <png|dir> [--max-kb 400] [--max-width 1600] [--dry-run]
 ```
 
 - 依存: リポの `node_modules/sharp`（追加インストール不要）
@@ -40,8 +40,8 @@ node .cursor/skills/generate-blog-image/scripts/optimize-blog-png.cjs <png|dir> 
 例:
 
 ```bash
-node .cursor/skills/generate-blog-image/scripts/optimize-blog-png.cjs public/images/blog/game-dev-beginner-first-steps
-node .cursor/skills/generate-blog-image/scripts/optimize-blog-png.cjs public/images/blog/foo/bar.png --max-kb 400
+node .cursor/skills/blog-image-router/scripts/optimize-blog-png.cjs public/images/blog/game-dev-beginner-first-steps
+node .cursor/skills/blog-image-router/scripts/optimize-blog-png.cjs public/images/blog/foo/bar.png --max-kb 400
 ```
 
 ## 候補の考え方（スクリプト内）

@@ -4,7 +4,7 @@ globs: lib/blog/posts.ts,content/blog/**/*.md
 alwaysApply: false
 ---
 
-Last Updated: 2026-12-13 05:28
+Last Updated: 2026-12-13 05:54
 
 # 記事公開（スロット ①）
 
@@ -67,4 +67,4 @@ Last Updated: 2026-12-13 05:28
 
 ## 本文工程との接続
 
-公開担当は編集済み原稿・意味保持照合・L1・人間の原稿確認を受け取る。詳細はpublish-articleの「編集済み原稿の受渡し」。既存の採用済み最小修正は同じ範囲の差分と検証を受け取り、日付・description字数・配置・対象PRへのマージ承認を保持する。
+公開担当は対象版の原稿・Jevの評価記録・人間の原稿確認を受け取る。詳細はpublish-articleの「編集済み原稿の受渡し」。既存の採用済み最小修正は同じ範囲の差分と検証を受け取り、日付・description字数・配置・対象PRへのマージ承認を保持する。

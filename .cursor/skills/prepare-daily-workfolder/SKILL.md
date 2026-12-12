@@ -3,10 +3,10 @@ name: prepare-daily-workfolder
 description: >-
   Prepares ToolArc daily work folder under Obsidian Vault 01_Daily
   (YYMM/YYMMDD) with DailyNote and AI-log. Uses Get-Date by default, or a
-  user-specified date. Stops without overwrite if either file already exists.
+  user-specified date. Create only missing notes and preserve existing files.
   Asks the user when the target date is ambiguous. Use when the user asks for
   DailyNote作成, AI-log作成, 作業フォルダを用意, or 明日の作業フォルダ.
-  Not for ⑥日次メンテ (daily-maintenance-lite) or Wednesday weekly skills.
+  Excludes daily maintenance and weekly tasks.
 ---
 
 # prepare-daily-workfolder（DailyNote / AI-log 作業フォルダ用意）
@@ -14,7 +14,7 @@ description: >-
 ## やること / やらないこと
 
 - **やる**: 対象日の `01_Daily/{YYMM}/{YYMMDD}/` を用意し、DailyNote と AI-log を新規作成
-- **やらない**: 既存ファイルの上書き、⑥メンテ、記事公開、候補マスター更新
+- **やらない**: 既存ファイルの上書き、日次メンテ、記事公開、候補マスター更新
 
 ## 日付の決め方（必須）
 
@@ -54,7 +54,7 @@ Vault ルート: `D:\ObsidianVault\Vault`
 
 作成前に両ファイルの有無を確認する。
 
-- **どちらか一方でも存在する** → **上書きせず停止**。存在するパスを報告し終了
+- 片方だけある場合は欠けた方だけを作成。両方あれば作成を省く。既存の内容には触れず、依頼済みの後続作業は続ける。
 - 両方とも無い → フォルダを用意して新規作成（フォルダだけ先にあっても可）
 
 `obsidian create` の `overwrite` は使わない。
@@ -74,10 +74,10 @@ Vault ルート: `D:\ObsidianVault\Vault`
 ## 作成手順
 
 1. `TargetDate` 確定（曖昧なら確認待ち）
-2. 存在チェック → 既存なら停止
+2. 両パスを個別に確認。作成対象がなければ報告へ進む。
 3. **経路 A または B のどちらか一方**で新規作成する（両方禁止）
 
-**経路 A（既定）** — Obsidian 起動中:
+**経路 A（既定）** — Obsidian 起動中。下の例から存在しないファイルのコマンドだけを選ぶ。
 
 ```bash
 obsidian create path="01_Daily/{YYMM}/{YYMMDD}/{YYYY-MM-DD}.md" content="..." silent
@@ -87,8 +87,8 @@ obsidian create path="01_Daily/{YYMM}/{YYMMDD}/AI-log-{YYYY-MM-DD}.md" content="
 **経路 B** — CLI 不可・文字化け時など。Vault 絶対パスへ UTF-8 で新規書き込み（内容はテンプレ準拠）。切替後は同パスで `obsidian create` しない。
 
 4. **obsidian-markdown** に従い、Vault 内リンクは `[[wikilink]]`、埋め込みは `![[...]]`、callout 可
-5. 完了前: 対象日フォルダに `* 1.md`（衝突別名）が無いことを確認。あれば削除して報告
-6. 完了報告: TargetDate / 作成パス2つ / 固定台帳への案内 / 作成経路（A または B）
+5. 衝突別名（`* 1.md`）があれば報告し、既存ファイルを削除しない。
+6. 対象日、作成したものと既存のもの、作成経路を区別して報告する。
 
 **フェーズ参照**: docs/plan/phase-now.md。予定と進捗はカレンダーで確認し、DailyNoteには当日の要点と恒久IDを記録する。
 
@@ -138,6 +138,6 @@ Last Updated: {Get-Date の yyyy-MM-dd HH:mm}
 ## 完了報告（短く）
 
 - TargetDate
-- 作成した2パス（または停止理由: 既存あり / 日付確認待ち）
+- 作成・既存の各パス、または日付の確認が必要な理由
 - 作成経路: A（`obsidian create`）または B（Vault 直書き）
 - 固定台帳とカレンダーへの案内を記載

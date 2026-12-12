@@ -9,7 +9,7 @@ description: >-
   slug.
 ---
 
-Last Updated: 2026-12-13 05:28
+Last Updated: 2026-12-13 05:58
 
 # publish-article（① 記事公開）
 
@@ -18,23 +18,23 @@ Skill = 手順。制約（公開日 Get-Date・PoE2 JSON 禁止）は `.cursor/r
 ## やること / やらないこと
 
 **やる**: MD配置、`posts.ts` 登録、必要時 `series.ts`、内部リンク、`npm run build`、軽負債（コード側）、公開日確定  
-**やらない**: 初稿・リライト案（④）、GSC（②）、Next 基盤横断（③）、PoE2/api、Vault 候補マスター本書き（⑥へ引き継ぎ可）、**commit / PR / merge / DailyNote・AI-log 追記**（後段 Skill へ委譲）
+**やらない**: 初稿・リライト案（④）、GSC（②）、Next 基盤横断（③）、PoE2/api、Vault 候補マスター本書き、**commit / PR / merge / DailyNote・AI-log 追記**（後段 Skill へ委譲）
 
 ## Git 後段との接続
 
 ```text
 本 Skill（①・リポ編集+build）
-  → git-commit-pr（A・commit/PR）← 人間ゲート前で停止
+  → 依頼済みの範囲で git-commit-pr（commit / PR）
   → 人間が GitHub 差分を確認
-  → git-merge-cleanup（B・マージ・main同期＋当日 DailyNote/AI-log）
+  → 対象差分の明示承認後に git-merge-cleanup
 ```
 
-本 Skill 内では A/B を自動実行しない。完了報告で次手を明示する。
+公開準備だけの依頼では検証結果と残件を報告する。Git操作は承認された範囲で後段へ渡す。
 
 
 ## 編集済み原稿の受渡し
 
-Codexの確認済source、初稿、全文編集後の原稿、意味・条件・UI名・根拠の照合結果、L1、人間の原稿確認を受け取る。未了なら必要な工程へ戻す。既存記事の採用済み最小修正は対象差分と検証を受け取り、新規制作をやり直さない。source了承や原稿了承を対象PRへのマージ許可に読み替えない。日付・description実測・配置/series・画像・build・公開承認の条件は本手順のまま保持する。
+新規記事は確認済みsource、原稿の対象版、Jevの評価記録（修正時は再評価）、未解決点への対応、人間の原稿確認を受け取る。未了なら該当工程へ戻す。L1は別途依頼時のみ。既存記事の採用済み最小修正は対象差分と検証を受け取り、新規制作をやり直さない。原稿了承をマージ許可に読み替えない。日付・description実測・配置・series・画像・buildの条件は維持する。
 
 ## 手順
 
@@ -56,8 +56,8 @@ Codexの確認済source、初稿、全文編集後の原稿、意味・条件・
 6. **シリーズ（既存 A 追記時のみ）**: `lib/series/series.ts` に spoke 追加 ＋ **同一 PR で Hub 本文にスポーク反映**
 7. **内部リンク**: `/blog/slug` のみ。未公開は「準備中」。同日複数本は公開順クロスリンク。B は同ジャンル相互リンク
 8. **build**: `npm run build` 成功。新 slug が静的生成に含まれること
-9. **軽負債**（`docs/ai-context/debt-paydown-workflow.md`）: 上記6–7。`promotion_status`（A=`hub_updated` / B=`standalone`）は⑥へメモ可
-10. **停止**: commit / PR / merge / Vault 追記はしない。完了定型で A → 人間 → B を案内
+9. **軽負債**（`docs/ai-context/debt-paydown-workflow.md`）: 上記6–7。`promotion_status`（A=`hub_updated` / B=`standalone`）は必要時に記録する
+10. 検証結果と未了事項を報告する。Git操作とVault追記は後段の担当に分ける。
 
 ## 完了報告
 
@@ -70,8 +70,7 @@ Codexの確認済source、初稿、全文編集後の原稿、意味・条件・
 - 次手定型:
 
 ```text
-①公開作業完了（build成功）。
-次: git-commit-pr（commit/PR）。人間が差分確認後に git-merge-cleanup（マージ＋DailyNote/AI-log）。
+公開準備の結果、buildの成否、残件と承認待ちの範囲を記載する。
 ```
 
 ## 参照（必要時のみ）
