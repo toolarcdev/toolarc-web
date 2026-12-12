@@ -1,15 +1,26 @@
 ---
 name: daily-maintenance-lite
 description: >-
-  Runs ToolArc lightweight daily maintenance (slot ⑥): update DailyNote,
-  candidate master, week-queue same-day digest, inbox publish sync, and CTR
-  rewrite transfer with minimal file reads. Use when the user asks for 日次メンテ,
-  ⑥, daily maintenance, or daily-maintenance-prompt execution. Not for
-  Wednesday weekly work — use weekly-intake (Skill A) then weekly-maintenance
-  (Skill B) instead of this skill.
+  Historical ToolArc daily maintenance flow, currently unused.
+  Do not trigger for 日次ワークフロー, いつもの日次ワークフロー, 日次メンテ,
+  ⑥, or generic daily maintenance requests. Use only when the user explicitly
+  identifies and requests resumption of this old flow.
 ---
 
 # daily-maintenance-lite（⑥ 日次・軽量）
+
+> 現在試行中の日次ワークフローは Vault `00-dashboard/daily-workflow.md` を参照する。本資料の旧手順で代用しない。
+
+## 旧日次フローの使用停止（2026-11-06 ユーザー明示）
+
+DailyNote・候補マスター・inbox・week-queue当日分・CTR転記をまとめて処理する旧日次フローは、記事量産期の手順であり、現在は使用・活用していない。
+
+- 「日次ワークフロー」「いつもの日次ワークフロー」という指示で、この旧フローを実行しない。「日次メンテ」「⑥」等の一般的な呼び方からも自動起動しない。
+- 以下に残る旧手順・起動案内は履歴参照用。この使用停止ルールを優先する。
+- 旧フローの再開は、ユーザーが対象手順を特定して明示的に再開を指示した場合に限る。
+- 現在の「日次ワークフロー」を旧手順から推定・代用しない。対象作業を特定できない場合は実行前に確認する。
+
+Last Updated: 2026-12-13 05:09
 
 ## 正本と同期方針
 
@@ -18,7 +29,6 @@ description: >-
 | **コピペ正本（人）** | Vault `00-dashboard/daily-maintenance-prompt.md` | ⑥チャットに貼る送信ブロック。文言変更はここが先 |
 | **Skill（Agent）** | 本ファイル | 手順の再現。Vault 正本と矛盾したら **Vault を優先**し、本 Skill を追従更新する |
 | 詳細（迷ったとき） | Vault `maintenance_1min-Tips` の該当節のみ | 全文は読まない |
-| リポ補足 | `docs/ai-context/chat-operations.md` | スロット境界 |
 | フェーズ／キュー | `docs/plan/phase-now.md` / `docs/seo-goals.md` | 評価フェーズ・公開ノルマなし |
 | 方針正本 | Vault `06_toolarc-business/評価フェーズ移行検討/toolarc.jp_評価フェーズ移行_現状と方針検討_2026-07-31.md` §5.2・§5.4 | week-queue・例外ゲート |
 
