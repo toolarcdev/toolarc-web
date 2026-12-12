@@ -40,7 +40,7 @@ Upstream 正本: [`.agents/skills/hallmark/SKILL.md`](../../../.agents/skills/ha
 
 1. このラッパーの制約を適用する
 2. `.agents/skills/hallmark/SKILL.md` を読む
-3. 動詞に応じて同ディレクトリの `references/`（および `references/verbs/`）を読む
+3. 汎用本体の `.agents/skills/hallmark/references/` と `verbs/` から該当手順を読む。配布元の tokens.css・recipes.md・study-examples.md が手元になければ既存CSSとデザイン資料を使う。依頼外のファイル生成や確定済みテーマの再確認はしない。
 4. Pre-flight で既存の `app/`・グローバル CSS・`docs/design-system.md` を読む
 5. audit 以外で編集する場合は、触るファイル一覧を先に出す
 

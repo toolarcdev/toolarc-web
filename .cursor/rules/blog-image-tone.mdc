@@ -6,9 +6,8 @@ alwaysApply: false
 
 # ブログ画像の品質制約
 
-入口ハブ: `.cursor/skills/blog-image-router/SKILL.md`（GenerateImage は呼ばない）  
-専門: `generate-blog-image` / `generate-decision-diagram` / `annotate-screenshot`  
-`bake-og-text` はレガシー（削除予定）。ユーザーが Skill 名を明示したときだけ。  
+入口ハブ: `.cursor/skills/blog-image-router/SKILL.md`
+専門: Codex標準の `imagegen` / `generate-decision-diagram` / `annotate-screenshot`
 意図マップ: `docs/ai-context/image-intent-map.md`  
 正サンプル索引: `docs/ai-context/image-sample-registry.md`
 
@@ -31,7 +30,7 @@ alwaysApply: false
 - データ量の多い表は生成せず、表・Canvas・コード描画を使う
 - 日本語の扱い（用途別。全面禁止ではない）:
   - **焼いてよい**: ラベルが情報そのものの概念図（`diagram-infographic`。階層・段階・型）。生成プロンプトに焼く文言を固定する。崩れ・誤字は再生成（NG を参照に戻さない）。`caption.md` に「作成時焼き込み」と記録する。OG も本文図流用または生成時焼き込みで完結してよい
-  - **焼くな（後工程）**: decision のパネル見出し → 後編集。`bake-og-text` の帯は、ユーザーが Skill 名を明示したときだけ（既定工程ではない）
+  - decision のパネル見出しは後編集する。
   - **生成するな**: 実UI、数値表
 - **比較・分岐・チェック用の説明図（diagram-decision）は、後編集または既存高品質資産の流用なしに公開しない**
 - 新規生成の前に、同 `imageBasePath` / `caption.md` の流用候補を必ず確認する
@@ -57,5 +56,5 @@ alwaysApply: false
 - Markdown画像には、内容を説明する空でない alt を付ける。キーワード羅列・誇大表現は禁止
 - OGは16:9（1200×630優先）。本文図は4:3を基本とする。`diagram-infographic` は16:9可（正サンプルは約1672×941）
 - 誤情報、機密、利用条件不明の素材、巨大・未圧縮画像、**情報を潰す過圧縮**をコミットしない
-- 軽量化の手順・目標サイズ・スクリプト: `.cursor/skills/generate-blog-image/references/optimize.md`
+- 軽量化の手順・目標サイズ・スクリプト: `.cursor/skills/blog-image-router/references/optimize.md`
 - 画像用途・caption・alt・参照元・後編集有無・日本語の焼き込み有無は同フォルダの `caption.md` に記録する

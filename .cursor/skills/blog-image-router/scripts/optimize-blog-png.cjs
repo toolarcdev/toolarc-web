@@ -2,9 +2,9 @@
 /**
  * ToolArc blog PNG lightener (Phase 1).
  * Usage:
- *   node .cursor/skills/generate-blog-image/scripts/optimize-blog-png.cjs <png|dir> [--max-kb 400] [--max-width 1600] [--dry-run]
+ *   node .cursor/skills/blog-image-router/scripts/optimize-blog-png.cjs <png|dir> [--max-kb 400] [--max-width 1600] [--dry-run]
  *
- * Procedure: .cursor/skills/generate-blog-image/references/optimize.md
+ * Procedure: .cursor/skills/blog-image-router/references/optimize.md
  * Requires: repo node_modules/sharp
  */
 const fs = require("fs");

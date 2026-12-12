@@ -36,7 +36,7 @@ D:\ObsidianVault\Vault\01_Daily\2607\260722
 1. `Get-Date` で日時取得（メタデータ用）
 2. メッセージに `01_Daily\...` または絶対パスがあればそれを作業フォルダとする
 3. パスが無く、かつ **今日が水曜** → `D:\ObsidianVault\Vault\01_Daily\{yyMM}\{yyMMdd}\`（例: 2026-07-22 → `2607\260722`）
-4. パスが無く、水曜以外 → **HOLD**（パスを促す）
+4. パスなし・水曜以外は指定日から一意に決まればそのフォルダを使い、特定できなければ確認する。
 5. フォルダが無ければ作成してよいか確認（または作成して intake を置く）
 
 日付 `YYYY-MM-DD` はフォルダ名 `YYMMDD` から復元（`260722` → `2026-07-22`）。
@@ -53,7 +53,7 @@ Get-ChildItem -LiteralPath "<作業フォルダ>" -File |
   Select-Object Name, Length, LastWriteTime
 ```
 
-一覧の `Name` に対して下表のパターンを照合する。HOLD は **この一覧で欠けているときだけ**（Glob 0件は根拠にしない）。
+一覧の `Name` で照合する。Glob 0件だけで未受領と判定しない。
 
 | 用途 | パターン（例） |
 |------|----------------|
@@ -62,13 +62,13 @@ Get-ChildItem -LiteralPath "<作業フォルダ>" -File |
 | もしも（サイト合計・必須） | `*report-kpi-site*.csv` / `*kpi-site*.csv`（`*report-kpi-promotion*` はサイト合計の代用にしない） |
 | もしも（案件別・任意） | `*report-kpi-promotion*.csv`（汚染切り分け用。サイト合計の上に載せない） |
 | AT | `*site_report*.csv` |
-| VC | ファイル無し → §4 で 0・プログラムなし |
+| VC | 未受領なら§4に未受領と記録。実測ゼロ・契約なしと区別する |
 | 既存 intake | `weekly-intake-*.md` |
 | DailyNote | `YYYY-MM-DD.md` |
 | AI-log | `AI-log-*.md`（A では参照任意） |
 
 Collector 既定: `D:\ObsidianVault\Vault\03-gsc-collector`  
-探索で必須が欠けたら **HOLD**（どれが欠けているか列挙。サイトログインはしない）。
+必須資料の不足は資料名と対象期間を記録し、該当指標と依存する合計・比較だけを保留する。出所・期間を明記できる受領分は参考値として集計可。集計可能な資料がなければ受領待ち。サイトログインはしない。
 
 ### 週次分析（`analyze:weekly`）— Skill 内で実行
 
@@ -99,29 +99,29 @@ Collector 既定: `D:\ObsidianVault\Vault\03-gsc-collector`
 
 ## 手順
 
-1. 作業フォルダ解決 → **Get-ChildItem 一覧**で自動探索（Glob禁止） → 欠損があれば HOLD
-2. `weekly-intake-YYYY-MM-DD.md` をテンプレから作成（無ければ）
+1. フォルダ解決 → Get-ChildItemで一覧化 → 受領範囲と不足を区別
+2. 変更計画の承認後に `weekly-intake-YYYY-MM-DD.md` を編集する。なければテンプレから新規作成し、既存の記録は保持する。
 3. **週次分析**: `cd c:\projects\seo-data-collector && npm run analyze:weekly` を実行し、`analysis/a-opp|a-theme|a-pqmap/` の出力を確認
 4. **Collector**: 完全窓 weekly MD → §1 Performance。クエリ上位10〜15 → §1.5。ページ表示上位 → **§1.6**（人気スロット約3 slug）
 5. **§2 CTRキュー**: 優先 `analysis/a-opp/a-opp-candidates-*.csv`（最新 asOf）。無ければ `page-daily.csv` 手集計フォールバック。A-PQMAP pages CSV があれば候補に `primary_query` を付記
 6. **A-THEME**: `a-theme-*.csv` があれば §3（または判断1行）にシェア・WoW・勝ち3（`win3_total`）を載せる
 7. §1.5 統合クラスタ → **§5 柱C handoff（勝ち≤1・本数ノルマなし）**。§1 KPI クエリ3件は別記載可
 8. **Coverage**: 索引系。最終更新 ≤ 前週水 → `更新なし（最終更新: …）`
-9. **ASP**（CP932・直近3か月前提のCSV）: 合算 → §4（期間日付必須）。もしもは **サイト合計CSVを正**。案件別（promotion）があれば CTR≥100%／click>imp の案件を汚染疑いとしてメモ（サイト合計CTRが正常でも案件異常があり得る）。**報告は読者由来累計 N/10**（Phase2-0 卒業＝禁止開始 **2026-07-29** 以降の増分 ≥10。汚染期間の画面合計は参考のみ）。`analyze:weekly` は GSC専用で ASP CSV を読まない
+9. **ASP**はCSVの文字コード、実際の期間と集計単位を確認し、同期間の重複やサイト計と案件別の二重加算を除外して集計 → §4（期間日付必須）。もしもは **サイト合計CSVを正**。案件別（promotion）があれば CTR≥100%／click>imp の案件を汚染疑いとしてメモ（サイト合計CTRが正常でも案件異常があり得る）。**報告は読者由来累計 N/10**（Phase2-0 卒業＝禁止開始 **2026-07-29** 以降の増分 ≥10。汚染期間の画面合計は参考のみ）。`analyze:weekly` は GSC専用で ASP CSV を読まない
 10. 判断1行・先週比（dashboard 前週列）。§5.1 は触らない
-11. §0 `②受領完了`。変更計画 → 承認後編集（運用どおり）
+11. §0には必須項目が揃った場合だけ `②受領完了`、不足時は一部受領と未確定箇所を記す。追加の変更が承認範囲を超える場合は確認する。
 
 **Skill A の役割境界**: intake §5 柱C handoff は **`new` 候補の原料**。Skill B で例外ゲート（§5.2）と既存タスクを確認し、採用済みの作業は固定台帳へ随時登録。薄味inbox・枠埋め目的の柱Cは禁止。
 
 ## 完了報告（短く）
 
 - 作業フォルダ / intake パス
-- 自動探索で使った ZIP・CSV 名
+- 使用したZIP・CSVと、未受領の資料、対象期間、保留中の指標
 - analyze:weekly 実行結果（asOf / ran / skipped）
 - §1 要約 / Coverage 更新なし有無 / **読者ASP N/10**（2026-07-29〜）
 - §1.6 人気スロット候補 slug（あれば）
 - §2 件数 + primary_query 付与有無
 - §5 柱C handoff 件数
-- 次: ⑤（§5 のみ）→ 新規チャットで `週次メンテナンス続き`（＋同じフォルダパス）→ Skill B で優先順位を点検
+- ⑤に渡せる範囲とSkill Bで転記・点検できる範囲を分け、同じ作業フォルダを引き継ぐ。
 
-Last Updated: 2026-11-13 13:08
+Last Updated: 2026-12-13 05:58

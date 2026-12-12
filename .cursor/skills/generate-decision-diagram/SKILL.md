@@ -12,16 +12,16 @@ description: >-
 # generate-decision-diagram
 
 比較・分岐・チェック入口向けの **diagram-decision** 専用。  
-一般の eyecatch / mood / **ラベル入り概念図（`diagram-infographic`）** は `generate-blog-image`。振り分けは `blog-image-router`。
+一般の eyecatch / mood / **ラベル入り概念図（`diagram-infographic`）** は `blog-image-router` で振り分ける。
 
-**対象外（本 Skill に送らない）**: 単系列ステップ、入れ子構造、型の説明図 → `generate-blog-image` の `diagram-infographic`。
+**対象外（本 Skill に送らない）**: 単系列ステップ、入れ子構造、型の説明図 → `blog-image-router` の `diagram-infographic`。
 
 参照: `docs/ai-context/image-intent-map.md` / `.cursor/rules/blog-image-tone.mdc`
 
-## 起動条件（GenerateImage ゲート）
+## 起動条件（画像生成）
 
-1. ユーザー自身の直近発話に、図を作る／生成する意図の自由記述がある
-2. 対象 slug と「比較／分岐」であることを1文で確認する。単系列ステップ・入れ子・型の説明なら `generate-blog-image`（`diagram-infographic`）へ戻す
+1. 対象の図についてユーザーの生成依頼を確認する。継続指示では既に承認された対象と範囲を引き継ぐ。
+2. 対象 slug と「比較／分岐」であることを1文で確認する。単系列ステップ・入れ子・型の説明なら `blog-image-router`（`diagram-infographic`）へ戻す
 3. 曖昧なら生成せず依頼文を求める
 
 ## 生成前ゲート
@@ -61,8 +61,8 @@ Outcome: 左=[結果A]、右=[結果B] が色分け可能なボックスで分�
 
 ## 生成手順
 
-1. 正サンプル 1〜2 を `reference_image_paths` へ（同シリーズ比較図優先。例: `pattern-comparison-both.png`）
-2. GenerateImage（4:3）
+1. 正サンプル 1〜2 を `referenced_image_paths` へ（同シリーズ比較図優先。例: `pattern-comparison-both.png`）
+2. Codex標準の imagegen で生成（4:3）
 3. tone の検証ループ（Read → NG なら再生成。**NG を参照に戻さない**）
 4. **日本語ラベル後編集は必須**（後編集なしで公開しない）
 5. 人間ゲート:
@@ -70,7 +70,7 @@ Outcome: 左=[結果A]、右=[結果B] が色分け可能なボックスで分�
    - [ ] 既存正サンプルより情報が減っていない
    - [ ] 偽UI・誤情報なし
    - [ ] トーン／明示トーンに沿う
-6. 採用後に `public/images/blog/<imageBasePath>/` へ配置。WIP は staging 可。巨大なら軽量化: `generate-blog-image/references/optimize.md`
+6. 採用後に `public/images/blog/<imageBasePath>/` へ配置。WIP は staging 可。巨大なら軽量化: `blog-image-router/references/optimize.md`
 7. alt / `caption.md` → 必要なら MD 挿入。`posts.ts` は `publish-article` へ
 
 ## 出力

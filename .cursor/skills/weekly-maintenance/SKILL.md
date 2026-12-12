@@ -39,7 +39,7 @@ Skill A と同じ規則:
 1. `Get-Date`
 2. メッセージのパスがあればそれを使用
 3. パス無し＋**水曜** → `D:\ObsidianVault\Vault\01_Daily\{yyMM}\{yyMMdd}\`
-4. パス無し＋水以外 → **HOLD**
+4. パスなし・水曜以外は指定日から一意に決まればそのフォルダを使い、特定できなければ確認する。
 5. 必須: 同フォルダの `weekly-intake-YYYY-MM-DD.md`（無ければ HOLD → A へ差し戻し）
 6. DailyNote `YYYY-MM-DD.md` / `AI-log-*.md` はあれば使う（無くても可。必要なら最小作成は運用に従う）
 
@@ -80,15 +80,14 @@ intake・DailyNote・編集対象（dashboard / gsc-weekly-log / ctr-rewrite-que
 
 ## 受領ガード
 
-転記前: `②受領完了` / §1 / §2 / §4（§3 任意）。  
-柱C前: `⑤柱C用シグナル渡し完了`（または不要）/ §5 / §5.1。  
-分離可。欠損は HOLD（A 差し戻し。Collector 再取得しない）。
+転記前に②受領状況と§1・§2・§4を点検する（§3は任意）。一部受領時は出所と期間を確認できる確定項目だけを転記候補にする。未受領・参考値をゼロや確定値として転記しない。
+柱Cは必要な場合のみ⑤の完了と§5・§5.1を確認。不足なら柱Cとその結果を使う処理だけを保留し、他の集計は続ける。Collectorの再取得はしない。
 
 ## 手順
 
 `Get-Date` → フォルダ解決 → ガード → 変更計画 → **承認後**編集。
 
-1. ガード。FAIL なら HOLD
+1. 転記可能項目・保留理由・承認範囲を分ける。
 2. 柱C: §5.1 → inbox/候補マスター + `_classify_title.mjs`
 3. matrix 再生成
 4. reader 健全性（最小限）
@@ -97,8 +96,8 @@ intake・DailyNote・編集対象（dashboard / gsc-weekly-log / ctr-rewrite-que
    - **§2 → キュー**: intake §2 を [[ctr-rewrite-queue]] へ**人間ゲート転記**（自動上書き禁止。A-OPP CSV 由来でも同じ）。表示用＋ dashboard F も同様
    - **A-THEME**: intake にテーマROI／勝ち3があれば、判断1行・**優先順位点検**の根拠に1行参照（完了報告に「A-THEME参照」と書く）。量産配分メモ（旧方針B）は書かない
    - **A-PQMAP**: §2 に `primary_query` がある候補は、深掘り時に `analysis/a-pqmap/` を見て **meta（一致）/ body・派生（不一致・副意図）** をメモ（キュー自動変更はしない）
-6. **人気スロット更新**（記事末「よく読まれている記事」）:
-   - 入力: intake **§1.6**（無ければ HOLD せず仮データのまま継続可。初回本番切替時は必須）
+6. **人気記事の候補提案**（記事末「よく読まれている記事」）
+   - §1.6がなければ現状維持。以下のコード変更は対象と変更内容が明示的に依頼された場合のみ行う。
    - 編集: `c:\projects\toolarc-web\lib\blog\popular-articles.ts`
    - `POPULAR_ARTICLE_SLUGS` を約3件の `BlogSlug` に差し替え（表示回数優先・CTRも見る。ホーム／一覧／非記事は除外）
    - 本番データに切り替えたら `POPULAR_ARTICLES_IS_PROVISIONAL = false`
@@ -106,7 +105,7 @@ intake・DailyNote・編集対象（dashboard / gsc-weekly-log / ctr-rewrite-que
 7. **固定台帳の優先順位点検**。Collector週次、A-THEME、CTR、Hub/SubHub、残件を照合する。採用済みの追加作業だけカレンダーCLIで随時登録し、具体日・完了条件・根拠を付ける。新規公開の§5.2、リライトのGrowth判断、担当・観測・人間承認を維持する。
 8. シリーズ化・inbox（週次範囲。**本数ノルマで埋めない**。柱C handoff は `new` 候補原料）
 9. 負債原則 **2単位**（**統合・301・SubHub** 可）→ ①依頼。既存IDを照合し、採用済みで未登録なら固定台帳に追加
-10. intake `⑥転記完了` 等を `[x]`
+10. 実際に転記した項目だけをチェックし、必須項目が完了したときだけ `⑥転記完了` と週次完了日を更新する。未完了分は理由を残す。
 11. 完了報告。AI-log パスがある日だけ末尾転記
 
 ## 完了報告
@@ -115,6 +114,6 @@ intake・DailyNote・編集対象（dashboard / gsc-weekly-log / ctr-rewrite-que
 - 柱C件数・GSC・**読者ASP N/10**（2026-07-29〜）・負債2単位・優先順位の変更・追加タスクID（該当時）
 - CTRキュー転記: 件数 / A-OPP由来か / 人間ゲート確認
 - A-THEME 配分参照: あり／なし
-- 人気スロット: 更新した slug 3件 / 仮のまま据え置き / HOLD理由
+- 人気記事の提案、据え置き理由、依頼があった場合のみ変更したslug
 - 変更ファイル一覧
 - ①依頼文言

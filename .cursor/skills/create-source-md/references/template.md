@@ -1,5 +1,7 @@
 # source.md テンプレート（骨格）
 
+Last Updated: 2026-12-13 05:54
+
 前提: 同フォルダの `input-{slug}.md`（[article-input.md](article-input.md)）で **新規記事インプット（必須6）** が揃っていること。  
 Agent は空欄を埋めて Vault に保存する。ペルソナ・記事の仕事は **source.md 側の Agent が確定**（インプットに案があれば材料。人が先書きしていなくてもよい。案の丸写し必須ではない）。基準の長文は `writing-rules.md` を開き、**ここに再掲しない**。共通 Claude 制約は [claude-ai-draft-constraints.md](claude-ai-draft-constraints.md)（source に埋め込まない）。
 
@@ -23,7 +25,7 @@ related:
 本ファイルは **構成・ゲート・契約** のみ。本文初稿・`posts.ts`・公開・PR は対象外。
 slug 固定: `{slug}`（公開 URL は `/blog/{slug}`）
 新規記事インプット: `input-{slug}.md` 必須6 充足（恒久タスクIDはインプット外・本 `queue` は運用突合）
-Claude.ai: 共通制約は `claude-ai-draft-constraints.md`（Project 知識）。本 source は記事差分のみ。
+本文工程は人間のsource確認後に執筆担当へ渡す。Claude.aiは任意利用時のみ共通制約＋source。本sourceは記事差分のみ。
 
 公開時 title 案: `{32文字前後・検索意図が分かる。――禁止。区切りは｜または：}`
 公開時 description 案: `{120〜160文字必須（両端含む）。①で Unicode 再実測。未満・超過は未完了}`
@@ -144,10 +146,10 @@ Claude.ai: 共通制約は `claude-ai-draft-constraints.md`（Project 知識）�
 
 ---
 
-## Claude.ai 制約（記事差分のみ）
+## 本文担当への記事差分（Claude.ai利用は任意）
 
 共通の文体・空句・句読点・Frontmatter の型・共通のやらないことは **埋め込まない**。  
-正本: Skill 同梱 `claude-ai-draft-constraints.md`（Claude.ai Project 知識）。④は **共通制約＋本 source**。
+Codexは確認済みsourceと `writing-rules.md` を読む。Claude.aiを任意利用するときだけ、Skill同梱 `claude-ai-draft-constraints.md`（Claude.ai Project知識）＋本sourceを渡す。
 
 ### 記事差分
 
@@ -221,11 +223,11 @@ Output Contract 4 を短く。**伝えたいことの言い換え**（同一フ�
 ## ④への依頼メモ
 
 - 構成案どおりに本文初稿（H2 は最大5前後で微調整可）
-- **共通制約**（Project）＋**本 source**。公開面語彙メモ（記事固有）に従う
+- 確認済み本sourceと記事正本を読んでCodexが初稿を作る。Claude.aiの任意利用時だけ共通制約（Project）＋本sourceを添付する
 - **他記事既読を前提にした文を書かない**（「入口だけでは」「Hubを読んだあと」等。未読でも成立）
 - note／要確認は執筆当日に公式／画面で確認してから書く
 - 分量目安: {短め入口／本編 等}
-- 初稿完成後は L1（`l1-review-article`）へ
+- 初稿を別保存してJevに評価を依頼する。根拠・条件・UI名と指摘を整理し、執筆担当の修正版をJevが再評価する。
 
 ---
 
