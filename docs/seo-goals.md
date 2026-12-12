@@ -1,60 +1,26 @@
-## SEO Goals
+# ToolArcのSEO目標と週次集計
 
-- Prioritize long-term organic search traffic
-- Focus on beginner search intent
-- Create practical tutorials
-- Align weekly ops with current phase: [`docs/plan/phase-now.md`](plan/phase-now.md)
+最終更新: 2026-12-13 05:14
 
-**Current phase (2026-07-31)**: Calendar **Phase1** + parallel **Phase2-0** (revenue signal). **Evaluation-phase ops**: no publish quota (no floor/cap); prioritize integrate / rewrite / Hub–SubHub; review due and overdue tasks in the calendar. Policy detail: Vault `評価フェーズ移行検討/toolarc.jp_評価フェーズ移行_現状と方針検討_2026-07-31.md` §5.1.
+**2027年7月までにGoogle検索で月間15万表示以上**を目指す。検索経由のクリック、移行記事以外への広がり、収益記事への到着とASP成果を合わせて見る。公開本数は記録のみ。[フェーズ移行条件](plan/phase-now.md)は別途判定する。
 
-## Operational KPIs (weekly)
+## 指標と集計元
 
-> 供給（inbox・品質ゲート）正本: `D:\ObsidianVault\Vault\00-dashboard\reader-theme-supply.md`  
-> フェーズ正本: [`docs/plan/phase-now.md`](plan/phase-now.md)  
-> 週次キュー仕様: 評価フェーズ移行ノート §5.4
+水曜にCollectorの確定済みデータを使う。GSCの日付は太平洋時間（PT）。対象期間、比較期間、欠損・未確定日を明記し、期間の違う値を同じ週の増減として扱わない。GSC画面は照合用とし、Collectorを取得できないときは手動取得であることを記録する。
 
-| Metric | Target |
-|--------|--------|
-| Inbox additions (`reader`) | Quality over quota. Prefer integrate/rewrite candidates; thin “fill the slot” inbox is forbidden (§5.2 evidence bar) |
-| Inbox additions (`operator`) | 5 or fewer per week |
-| Published articles (`reader` / `operator`) | **No weekly floor or cap**. Record volume only. Publish only for gated tasks in the fixed task ledger |
-| Task ledger | Check due and overdue tasks in the calendar. Wednesday maintenance reviews aggregate results and priorities |
-| Reader runway (inbox reader A+B ÷ 2.5) | **Reference only** (not a primary success KPI). Prefer integrate/rewrite backlog health |
-| Series debt `#6` (Wed) | **2 units** (P0 Hub / P1 promote / integrate·301·SubHub OK). See `debt-paydown-workflow.md` |
-| `20` backlog / promote queue | Track yellow/red; on dual red, next business day may add one cleanup ① slot (do **not** fill with thin publishes) |
+| 確認事項 | 対象期間・集計元 | 見る数字 |
+|---|---|---|
+| 検索からの流入 | 完全な7日間と前の7日間・`weekly` | 表示、クリック、CTR、平均掲載順位。CTRは期間の総クリック÷総表示。差は丸める前にポイントで算出 |
+| 移行記事への集中 | 7日間・`a-theme` | ページ集計の総表示に占めるmigrationの表示割合 |
+| 検索流入の広がり | 28日間・`page-daily`、`query-daily` | 100表示以上のページ数、そのうち非移行のページ数、100表示以上の検索クエリ数 |
+| 検索登録の問題 | GSCのインデックス登録レポート | 登録済み、クロール済み未登録、クロール未済、除外、404の変化 |
+| 月間目標 | 暦月・`monthly` | 月間表示回数 |
+| 収益への寄与 | ASP管理画面と月次照合 | 読者由来の確定クリック累計、成約の発生と承認、確定報酬。GA4は導線確認用 |
 
-## Outcome KPIs (weekly)
+28日間は週次集計の最終日から遡る。100表示以上のページは、URLのフラグメントとクエリ文字列を除き、末尾のスラッシュを統一して同じURLの表示を28日分合算する。トップ、ブログ一覧、シリーズ、ツールも含める。検索クエリは文字列ごとに28日分を合算する。集計日が古い指標には実際の期間を添える。
 
-> **正本（週次表示・CTR・100+・migration）**: Collector（`03-gsc-collector` weekly / a-theme / page-daily / query-daily）  
-> Dashboard / GSC UI 手動7日は **突合用**（週次KPIの正にしない）  
-> 履歴: `D:\ObsidianVault\Vault\00-dashboard\gsc-weekly-log.md`  
-> 収益: `D:\ObsidianVault\Vault\00-dashboard\revenue-signals.md`  
-> 数値表の詳細: 評価フェーズ移行ノート §5.1  
-> 取得手順: `D:\ObsidianVault\Vault\00-dashboard\gsc-weekly-acquisition-checklist.md`
+## 改善の判断
 
-| Metric | Source | Anchor / Aug / Sep targets (2026) |
-|--------|--------|-----------------------------------|
-| Weekly impressions (7d) | Collector weekly | **2,450** (07-22..28) → ≥**2,800** (Aug) → ≥**3,500** (Sep) |
-| Site CTR (7d) | Collector weekly | **3.14%** → ≥**3.4%** → ≥**3.7%** |
-| migration share of impressions (7d) | Collector a-theme | **53.9%** → ≤**48%** → ≤**40%** |
-| Pages with ≥100 impressions (28d) | Collector page-daily | **16** → ≥**20** → ≥**25** |
-| Non-migration pages ≥100 imp (28d) | same | ~**8** → ≥**10** → ≥**14** |
-| Queries with ≥100 impressions (28d) | Collector query-daily | **3** → ≥**5** → ≥**7** |
-| Mid-term impressions (monthly) | Collector monthly | Plan anchor **≥150,000 by 2027-07** |
-| Indexed page count | GSC「インデックス作成」 | 4 categories + 404 (ops health) |
-| CTR fix URLs (declared) | GSC + PR | meta **2–3 URLs/week**; body/Hub/CTA **2–3 URLs/month**. Register approved rewrite work in the fixed task ledger. Detail: Vault `ctr-rewrite-queue.md` |
-| Reader ASP clicks (cumulative) | ASP admin | Phase2-0 exit = **reader-attributed ≥10** since self-click ban **2026-07-29**. Contaminated totals invalid |
-| Approved revenue (monthly) | ASP admin | Phase2-1+ gate; ¥0 OK while in 2-0 |
-
-**100表示+ページの集計定義（2026-09-09 確定）**: `page-daily` を28日合算。`page` URLの **フラグメント（`#`以降）とクエリ文字列を除去**し末尾 `/` を整えたうえで同一URLに合算し、表示≥100の件数を数える。`/`・`/blog`・series・tools は**除外しない**。`#見出し` を別ページ扱いしない。詳細: Vault `gsc-weekly-acquisition-checklist` / `gsc-weekly-log` 列メモ。
-
-手順（②オペレーション）: `D:\ObsidianVault\Vault\00-dashboard\gsc-weekly-acquisition-checklist.md`  
-背景（公開記事）: https://www.toolarc.jp/blog/gsc-index-weekly-check-tips
-
-## Discovery pillars
-
-目的: 本数補充ではなく、**勝ちテーマの統合・意図補完**と根拠付きの不足テーマ補給。
-
-1. **Series backlog** — `reader-theme-backlog.md`（integrate/rewrite/gated new; migration = maintain, not main battlefield）
-2. **Log conversion** — DailyNote/AI-log → reader-facing titles when evidence bar passes（⑥）
-3. **ChatGPT batch** — `reader-theme-batch-prompt.md`（weekly; prefer GSC / revenue themes; thin fill forbidden）
+- Growthが提示する候補数に一律の上限はない。既存施策との重複、読者への効果、収益への寄与、根拠と工数を比較し、採用した作業を固定台帳に登録する。
+- タイトル・description・冒頭3行の改善（`meta`）は週2〜3 URLが目安で、上限は週3 URL。本文・Hub導線・CTAにサイト全体の月間URL上限はない。いずれも記事ごとの着手条件・承認・観測期間を守る。
+- 週次の取得手順と実績はVaultの `00-dashboard/` にある `gsc-weekly-acquisition-checklist.md` と `gsc-weekly-log.md`、改善対象は `ctr-rewrite-queue.md`、収益は `revenue-signals.md` を参照する。

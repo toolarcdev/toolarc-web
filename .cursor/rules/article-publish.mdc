@@ -4,6 +4,8 @@ globs: lib/blog/posts.ts,content/blog/**/*.md
 alwaysApply: false
 ---
 
+Last Updated: 2026-12-13 05:28
+
 # 記事公開（スロット ①）
 
 依頼は **① 記事公開** チャット想定。GSC 調査・基盤改修は別スロット。  
@@ -25,7 +27,7 @@ alwaysApply: false
 
 ## 新規配置（評価フェーズ）
 
-- contentId は `docs/ai-context/content-folders.md` の判断フローに従う（既存 A / 既存 B / 新 `23-…`。`21-cursor-models` 使用中。`22-game-dev-js` は `12-game-dev-js` へ昇格済）
+- contentId は `docs/ai-context/content-folders.md` の判断フローに従う（既存シリーズ、既存テーマ、未使用番号の新テーマの順に確認）
 - **`20-investigate-something` へ新規は置かない**（量産負債在庫。昇格・整理のみ）
 - 既存 series 追記時は同一 PR で `series.ts` ＋ Hub 本文のスポーク反映
 
@@ -57,3 +59,12 @@ alwaysApply: false
 - build 結果
 - 追加した相互リンク先
 - 新規公開: `date` / `publishedAt` が Get-Date 実装日で一致したこと／リライト: 据え置きと `last_update` 更新
+
+
+## マージと本番反映の人間判断
+
+ユーザーが方針変更を明示するまで、マージ/本番反映は対象PRと差分に対する人間の明示承認が必須。修正採用・PR作成・確認リスト更新通知・build成功をマージ許可へ読み替えない。承認前のauto-mergeやmain直接push等の迂回も行わない。承認後の操作はAgentが代行可。承認の確認・記録はVaultの `human-review-operations.md`「マージ判断は必ず人間が行う」に従う。
+
+## 本文工程との接続
+
+公開担当は編集済み原稿・意味保持照合・L1・人間の原稿確認を受け取る。詳細はpublish-articleの「編集済み原稿の受渡し」。既存の採用済み最小修正は同じ範囲の差分と検証を受け取り、日付・description字数・配置・対象PRへのマージ承認を保持する。

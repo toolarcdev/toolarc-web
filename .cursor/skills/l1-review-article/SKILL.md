@@ -9,6 +9,8 @@ description: >-
   or full article drafting.
 ---
 
+Last Updated: 2026-12-13 05:09
+
 # l1-review-article（④ L1記事品質レビュー）
 
 Skill = 手順。判定基準の正本は改善施策ノート **§4.3.1 L1判定基準**（読者最優先を合否最優先＋Output Contract 8項目＋空句／一次情報＋誇大表現＋他記事既読前提の禁止＋任意観察）。
@@ -21,7 +23,7 @@ Skill = 手順。判定基準の正本は改善施策ノート **§4.3.1 L1判�
 | 判定基準の正本 | Vault `06_toolarc-business/202607/ToolArc生産性向上_改善施策と活用機能（2026-07）.md` §4.3.1 | L1判定基準（必須合否＋任意観察） |
 | レビュー→反映テンプレ | 同ノート §4.3 | コピペ用 Review／Reflect。「最大5／最大3」は報告の長さ。必須の適用件数キャップではない |
 | プロンプト参照（人） | 当日 AI-log「# ④SKILLを活用したプロンプト」節 | 人が読む起動文の見本。Agent手順の正本は本 Skill |
-| スロット境界 | `docs/ai-context/chat-operations.md`（④節） | ④ / ① の担当分界 |
+| 本文から公開への引き継ぎ | `AGENTS.md` | 親は全文編集後に原稿・source・過去の指摘を照合。L1と人間の原稿確認を経て公開担当へ渡す |
 | 記事正本（文体・SEO・CTA・Output Contract・禁止） | `docs/ai-context/writing-rules.md` | 合否判定の根拠（項目は再掲しない） |
 | 編集室語（公開面） | `docs/ai-context/editorial-room-terms.md` | 手順0の機械検索語彙。随時拡張 |
 | LLM空句 | `docs/ai-context/llm-forbidden-phrases.md` | 空句・誤検知注意の正本 |
@@ -106,6 +108,7 @@ Skill = 手順。判定基準の正本は改善施策ノート **§4.3.1 L1判�
 - 直アフィ可否・案件固有（比較Series・Rakurin）を policy／registry で確認
 - CTA 3点想定に近いか → **不足は任意改善として提示**（必須修正にしない）
 - CTA前後の判断材料・ASP条件転載の有無
+- 承認済みsourceと、結論・有料化の理由・CTA文言・遷移先を照合する。対象商品や契約、主導線の直接／間接が変わっている場合、または契約を目指す本文で払う理由が伝わらない場合は、必須修正として④へ戻す。CTAの本数に関する任意改善とは別に判定する。
 
 ## 厳守
 

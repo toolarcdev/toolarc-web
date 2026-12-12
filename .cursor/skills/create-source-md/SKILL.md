@@ -11,6 +11,8 @@ description: >-
   writing article body drafts, posts.ts, publish, L1 review, or PR.
 ---
 
+Last Updated: 2026-12-13 05:09
+
 # create-source-md（source.md 構成正本）
 
 Skill = 手順。記事の文体・SEO・Output Contract の**基準本文は再掲しない**（正本へ委譲）。
@@ -30,17 +32,18 @@ Skill = 手順。記事の文体・SEO・Output Contract の**基準本文は再
 ## 推奨フロー（新規記事・ゲート通過分）
 
 ```text
-新規記事インプット（必須6・人。任意でペルソナ／記事の仕事の案を書いてよい）
+新規記事インプット（Codexが必須6と正本の品質確認を実施。不足する判断だけ人に確認）
   → 本 Skill（上位モデル1回・Fable 等）で source.md（ペルソナ・記事の仕事を Agent が確定。薄い出力）
   → source 人間ゲート（削らない）
-  → Claude.ai 本文（共通制約＋source。共通は Project 知識／アップロード）
-  → L1（l1-review-article）→ ① publish-article
+  → Codex初稿 → toolarc-ja-proseで全文編集 → L1（l1-review-article）
+  → 人間の原稿確認 → ① publish-article（マージは対象PRへの別承認）
+  任意：Claude.aiを使う場合だけ共通制約＋sourceを渡す
 ```
 
 - **やらない**: Auto 等で「source 用プロンプト」を別途生成してから本 Skill を走らせる二重 Produce
 - **モデル**: source はやり直しコスト大 → 上位 tier（`model-selection-quality-first`）。L1・人間ゲートは cost 削減対象外
 - **出力の薄さ**: 共通 Claude 制約・writing-rules 全文要約を source に埋め込まない。ゲート通過済は短文化。骨格は箇条（初稿級に膨らませない）。文字数の上限ノルマは設けない（施策は重複・定型の削減）
-- フロー横断の説明: `docs/ai-context/chat-operations.md`「記事フロー」
+- 親はinput・sourceの作成や修正を委任する前にVaultの `09_article-source/999-agent/input-source-feedback-workflow.md` と関連事例を読み、承認根拠・最新の指摘・照合点を担当に渡す。提出前に同ノートに沿い、検索意図・価値・収益方針がタイトル・冒頭・本文・CTAに反映されたか照合する。不足は担当へ戻し、企画変更は差分を人間に確認する。sourceの根拠・適用範囲・CTAは本文着手前に人間が確認する。
 
 ## やること / やらないこと
 
@@ -159,7 +162,7 @@ source 全体では **入口／地図／本編／専念** 等を**役割ラベ�
 
 - Output Contract の収益導線案を、**新規記事インプットの収益導線方針**に合わせて具体化する（直アフィ可否・CTA本数）
 - 詳細9段は `revenue-article-template`。source に9段全文を書かない
-- **1記事1チャット**（chat-operations ⑤）
+- **1記事1チャット**
 
 ## 完了定型
 
