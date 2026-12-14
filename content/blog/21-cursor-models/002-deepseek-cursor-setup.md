@@ -19,12 +19,14 @@ last_update: 2026-11-14
 
 CursorにDeepSeekのAPIキーを入れたのに「Model name is not valid」と出る。接続できても、次のやり取りでreasoning_contentのエラーになる。どこを直せばよいか迷ったら、モデル名とエラー内容を分けて確認してください。
 
-現在のFlash向けAPI名は`deepseek-flash`です。一方、以下のプロキシ導入手順と画面は7月のWindows 11・Cursor Proで確認したものです。現行モデル名の確認結果と当時の接続実測を分け、今の環境で試すときの注意点を説明します。
+- **現在の公式API仕様**　Flashの指定名は`deepseek-flash`です。
+- **2026年7月の接続実測**　Windows 11・Cursor Proでプロキシとngrokを使って接続できました。手順と画面はそのときの記録です。
+- **現在の未検証範囲**　現行Cursorから公式APIへの直結と、現行Flashのプロキシ経由での応答は、どちらも再検証していません。
 
 > **今日の結論**
 > - Flashの新規設定は`deepseek-flash`を使います。旧名`deepseek-v4-flash`もAPIでは受理されますが、当時と同じモデルが動くわけではありません
 > - thinkingモードで`tools`を送る場合、後続のリクエストにも`reasoning_content`が必要です。これを欠く400エラーには履歴を補うプロキシが対策の候補になります
-> - 7月の実測ではプロキシ＋ngrokを使いました。現在のCursorでの直結可否と新モデルの実応答は再検証していません
+> - 2026年7月の実測ではプロキシとngrokを使いました。現行Cursorからの直結と、プロキシ経由の現行Flashの応答は未検証です
 > - このプロキシ構成では、起動ログの`api_base_url`をCursorへ反映します。APIキーのトグルと残高も確認してください
 > - Cursorの契約とDeepSeek APIの課金は分けて確認します。最新料金はDeepSeekの公式表を参照してください
 
@@ -59,15 +61,15 @@ CursorにDeepSeekのAPIキーを入れたのに「Model name is not valid」と�
 2. 左メニューの**Models**を選ぶ
 3. 次の3項目を設定する
 
-DeepSeek APIの公式送信先は`https://api.deepseek.com`です。OpenAI互換APIの提供は、Cursorからの直結成功まで保証するものではありません。以下は、現在のAPI指定と7月に動作を確認したプロキシ構成の違いです。
+DeepSeekのOpenAI互換APIの公式送信先は`https://api.deepseek.com`です。表の左は現行のDeepSeek公式APIの指定、右は2026年7月にWindows 11・Cursor Proで動作したプロキシ経由の設定です。現行Cursorから公式APIへの直結は未検証です。
 
-| 項目 | DeepSeek公式APIの指定 | 7月に確認したプロキシ構成 |
+| 項目 | 現行のDeepSeek公式APIの指定 | 2026年7月のプロキシ実測 |
 | :--- | :--- | :--- |
 | APIキー | DeepSeek側で発行したキー | 同じキーをCursorに設定し、トグルをON |
 | Base URL | `https://api.deepseek.com`（`/v1`付きも利用可） | 起動ログの`api_base_url` |
 | モデル名 | Flashは`deepseek-flash`、Proは`deepseek-v4-pro` | 当時は`deepseek-v4-flash`または`deepseek-v4-pro` |
 
-新しくFlashを指定する場合は`deepseek-flash`を使ってください。ただし、この名前を現在のCursorと第三者プロキシで使った実応答は未検証です。後述の画像やログにある旧名は、当時の記録として残しています。
+DeepSeek公式APIでFlashを指定する場合は`deepseek-flash`を使います。現行Cursorで、第三者プロキシを経由して現行Flashが応答するかは未検証です。後述の画面やログの旧名は、7月の実測時に使った名前です。
 
 **Base URL**はAPIの送信先です。このプロキシを使う構成では、プロキシ起動後に表示されるURLをCursorの **Override OpenAI Base URL** に設定します。
 
@@ -85,7 +87,7 @@ DeepSeek APIの公式送信先は`https://api.deepseek.com`です。OpenAI互換
 
 | APIに指定する名前 | 現在の扱い |
 | :--- | :--- |
-| `deepseek-flash` | Flashの推奨名。実体はDeepSeek-V4.1-Flash-1017 |
+| `deepseek-flash` | Flashの推奨名。実体はDeepSeek-V4.1-Flash-1214 |
 | `deepseek-v4-flash` / `deepseek-v4-flash-vision-exp` | 受理される旧名。旧モデル自体は退役し、上と同じ現行Flashで処理・課金 |
 | `deepseek-v4-pro` | Proの指定名。実体はDeepSeek-V4-Pro-0813 |
 
@@ -358,7 +360,7 @@ WARNING request failed upstream_status=402 stream=True
 1. **V4を使う**：チャージ・プロキシ・ngrokの手間を許容し、性能とコストのバランスを取りたいとき
 2. **標準枠に戻す**：Override とカスタムキーを外し、Cursor標準モデルに戻す。追加課金を避けたいとき
 
-Cursorの無料枠だけでどこまで進められるかは別のテーマになるため、この記事では扱いません。関連記事は準備中です。
+無料枠で使える機能と上限は[Cursor無料プランのレビュー](/blog/cursor-free)で確認できます。
 
 ---
 
@@ -379,15 +381,17 @@ Cursorの無料枠だけでどこまで進められるかは別のテーマに�
 
 ## まとめ・次に読む
 
-DeepSeek V4をCursorで使う際に押さえておきたいのは、次の3点です。
+DeepSeekをCursorで使うときは、次の4点を確認してください。
 
 - 現行FlashのAPI名は`deepseek-flash`。旧名で動いても当時と同じモデルとは限りません
 - thinking＋toolsの履歴不足にはプロキシが対策の候補ですが、現在のCursorでの直結可否は未検証です
 - Cursorに貼るBase URLは、プロキシ起動後の`api_base_url`
 - 「Model name is not valid」はモデル名だけでなく、トグルOFFでも起きる
 
-コストを抑えたい場合の使い分けは、上の「コストで選ぶ」章を参考にしてください。Cursorの無料枠に関する記事は、準備中です。モデル選び全般は[Cursorモデル選定ガイド](/blog/cursor-model-selection-guide)、標準モデルのKimi K3は[CursorでKimi K3を使う方法](/blog/kimi-k3-cursor-guide)、無料枠の入口は[Cursor無料プランのレビュー](/blog/cursor-free)もあわせてどうぞ。
+コストを抑えたい場合の使い分けは、上の「コストで選ぶ」章を参考にしてください。モデル選び全般は[Cursorモデル選定ガイド](/blog/cursor-model-selection-guide)、標準モデルのKimi K3は[CursorでKimi K3を使う方法](/blog/kimi-k3-cursor-guide)を参照してください。
+
+無料枠でできることは[Cursor無料プランのレビュー](/blog/cursor-free)で確認できます。
 
 ---
 
-モデル名とAPI仕様は2026-11-14に公式資料を照合しました。現在のCursorでの直結・プロキシ経由の実応答は再検証していません。モデル名・料金・Cursor のUI・ngrok の最低バージョン要件は変更される可能性があります。重要な判断は公式ドキュメントとダッシュボードで再確認してください。手順はWindows 11環境での実測（2026-07-27時点）を元にしています。また、本文中のプロキシ（`deepseek-cursor-proxy`）は第三者リポジトリに依存しています。
+API仕様は2026-11-14に公式資料を照合し、Flashのモデル表は2026-12-15にDeepSeekの公式料金表で再確認しました。現在のCursorでの直結・プロキシ経由の実応答は再検証していません。モデル名・料金・Cursor のUI・ngrok の最低バージョン要件は変更される可能性があります。重要な判断は公式ドキュメントとダッシュボードで再確認してください。手順はWindows 11環境での実測（2026-07-27時点）を元にしています。また、本文中のプロキシ（`deepseek-cursor-proxy`）は第三者リポジトリに依存しています。
