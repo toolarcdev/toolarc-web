@@ -39,6 +39,12 @@ export default function RootLayout({
       lang="ja"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <meta
+          name="impact-site-verification"
+          {...{ value: "9b800cca-8814-47a3-b16b-47b822246d44" }}
+        />
+      </head>
       <body className="flex min-h-full flex-col bg-white text-slate-800">
         <noscript>
           <iframe
