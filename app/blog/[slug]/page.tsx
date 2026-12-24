@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArticleHeader } from "@/components/blog/ArticleHeader";
 import styles from "@/components/blog/ArticlePage.module.css";
 import { ArticleBody } from "@/components/blog/ArticleBody";
+import { UdemyPreviewBody } from "@/components/blog/UdemyPreviewBody";
 import { ArticleEndNav } from "@/components/blog/ArticleEndNav";
 import { AuthorBox } from "@/components/blog/AuthorBox";
 import { BlogShell } from "@/components/blog/BlogShell";
@@ -20,11 +21,12 @@ import { estimateReadingTime } from "@/lib/blog/reading-time";
 import { resolveArticleEndNav } from "@/lib/blog/resolve-article-end-nav";
 import { shouldShowStickyToc } from "@/lib/blog/should-show-toc";
 import { splitNextReadSection } from "@/lib/blog/split-next-read-section";
-import { blogSlugs, isBlogSlug, type BlogSlug } from "@/lib/blog/posts";
+import { blogSlugs, isBlogSlug, udemyPreviewSlug, type BlogSlug } from "@/lib/blog/posts";
 import { getSeriesForPost, isSpokePost } from "@/lib/series/series";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ sale?: string | string[] }>;
 };
 
 export function generateStaticParams() {
@@ -38,7 +40,6 @@ export async function generateMetadata({
   if (!isBlogSlug(slug)) {
     return {};
   }
-
   const post = await loadPost(slug);
   const url = blogPostUrl(slug);
   const ogImage = `${post.ogImageBasePath}/${post.ogImage}`;
@@ -67,7 +68,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function BlogPostPage({ params }: PageProps) {
+export default async function BlogPostPage({ params, searchParams }: PageProps) {
   const { slug } = await params;
   if (!isBlogSlug(slug)) {
     notFound();
@@ -82,7 +83,11 @@ export default async function BlogPostPage({ params }: PageProps) {
     : post.content;
   const adLabelPattern = /(?:^|\r?\n)<!-- article-ad-label -->\r?\n広告(?:\r?\n|$)/;
   const hasAdLabel = adLabelPattern.test(rawArticleContent);
-  const articleContent = rawArticleContent.replace(adLabelPattern, "\n");
+  const isUdemyArticle = slug === udemyPreviewSlug;
+  const isUdemyPreview = isUdemyArticle && process.env.NODE_ENV === "development";
+  const showSalePreview = isUdemyPreview && (await searchParams).sale === "on";
+  const baseContent = rawArticleContent.replace(adLabelPattern, "\n");
+  const articleContent = baseContent;
   const showToc = shouldShowStickyToc(slug, articleContent);
   const articleLayout = getArticleLayout(slug);
   const isHandsOn = articleLayout === "hands-on";
@@ -145,13 +150,13 @@ export default async function BlogPostPage({ params }: PageProps) {
   };
 
   const article = (
-    <div className={`article${isHandsOn ? " article--hands-on" : ""}`}>
-      <ArticleBody
+    <div className={`article${isHandsOn ? " article--hands-on" : ""}${isUdemyArticle ? ` ${styles.udemyPreview}` : ""}`}>
+      {isUdemyArticle ? <UdemyPreviewBody content={articleContent} imageBasePath={post.imageBasePath} sale={showSalePreview} /> : <ArticleBody
         content={articleContent}
         imageBasePath={post.imageBasePath}
         slug={slug}
         variant={isHandsOn ? "hands-on" : "default"}
-      />
+      />}
     </div>
   );
 
@@ -234,12 +239,12 @@ export default async function BlogPostPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ScrollDepthTracker
+      {!isUdemyPreview && <ScrollDepthTracker
         slug={slug}
         seriesSlug={series?.slug ?? null}
         readingTime={readingTime}
         category={post.category}
-      />
+      />}
       <main className={styles.page}>
         <article itemScope itemType="https://schema.org/BlogPosting">
           <ArticleHeader
@@ -272,8 +277,20 @@ export default async function BlogPostPage({ params }: PageProps) {
               {hasAdLabel && <span className={styles.articleAdLabel}>広告</span>}
             </div>
 
+            {isUdemyPreview && (
+              <nav aria-label="原稿プレビュー" className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-slate-200 pb-3 text-sm">
+                <span>原稿プレビュー</span>
+                <Link href="?sale=off" aria-current={!showSalePreview ? "page" : undefined} className="underline aria-[current=page]:font-bold">
+                  セール期間外
+                </Link>
+                <Link href="?sale=on" aria-current={showSalePreview ? "page" : undefined} className="underline aria-[current=page]:font-bold">
+                  セール中（過去の表示例）
+                </Link>
+              </nav>
+            )}
+
             {showToc ? (
-              <RichArticleLayout tocItems={tocItems}>
+              <RichArticleLayout tocItems={tocItems} showAffiliateRail={!isUdemyArticle}>
                 {article}
                 {/* 左カラム内: sticky 右レールが末尾ブロックと重ならないようにする */}
                 {afterArticle}

@@ -16,7 +16,17 @@ import type { BlogPostMeta } from "./types";
  * 2. public/images/blog/... に画像を置く（imageBasePath）
  * 3. 下記に1件追加
  */
+export const udemyPreviewSlug = "udemy-chatgpt-work-course-comparison";
+
 export const blogPosts = {
+  [udemyPreviewSlug]: {
+    contentId: "09-ai-tools-comparison",
+    markdownFile: "012-udemy-chatgpt-work-course-comparison.md",
+    imageBasePath: "/images/blog/udemy-chatgpt-work-course-comparison",
+    publishedAt: "2026-12-25",
+    ogImage: "default-og.png",
+    category: "ai-workflow",
+  },
   "chatgpt-excel-formula": {
     contentId: "06-chatgpt-how-to",
     markdownFile: "004-chatgpt-excel-formula.md",
@@ -2426,7 +2436,7 @@ export type BlogSlug = keyof typeof blogPosts;
 export const blogSlugs = Object.keys(blogPosts) as BlogSlug[];
 
 export function isBlogSlug(slug: string): slug is BlogSlug {
-  return slug in blogPosts;
+  return Object.hasOwn(blogPosts, slug);
 }
 
 function buildMarkdownPath(contentId: string, markdownFile: string): string {

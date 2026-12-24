@@ -350,6 +350,42 @@
   margin-block: 0;
 }
 
+.page .udemyPreview .glossary {
+  margin-block: 8px 14px;
+  padding: 7px 10px;
+  border-radius: 0 6px 6px 0;
+  border-inline-start-color: #9da8a6;
+  background: #f1f3f3;
+  color: #354240;
+}
+
+.page .udemyPreview .glossaryIcon {
+  color: #526360;
+}
+
+.page .udemyPreview .glossary :global(.article-p) + :global(.article-p) {
+  margin-top: .25rem;
+}
+
+.page .udemyPreview .glossary :global(.article-p) {
+  display: grid;
+  grid-template-columns: 6.5em minmax(0, 1fr);
+  gap: .5rem;
+  align-items: baseline;
+}
+
+@media (max-width: 600px) {
+  .page .udemyPreview .glossary :global(.article-p) {
+    grid-template-columns: 5.7em minmax(0, 1fr);
+    gap: .4rem;
+    text-wrap: pretty;
+  }
+
+  .page .udemyPreview > div:first-of-type .glossary :global(.article-p) {
+    grid-template-columns: 4.65em minmax(0, 1fr);
+  }
+}
+
 .glossaryIcon {
   display: grid;
   place-items: center;
@@ -455,5 +491,338 @@
   .page .recommendations :global(.article-td:first-child) {
     width: 100%;
     padding: 0 0 3px;
+  }
+}
+.courseSale {
+  margin: 0 0 1.35rem;
+  color: var(--article-hero);
+}
+
+.courseSale h2 {
+  display: flex;
+  align-items: baseline;
+  gap: .65rem;
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.courseSale h2 span {
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.courseSaleHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .15rem .75rem;
+  margin-bottom: .4rem;
+}
+
+.courseSale ul {
+  padding: .25rem .85rem;
+  margin: 0;
+  list-style: none;
+  border: 1px solid #cbded7;
+  border-radius: .625rem;
+  background: color-mix(in srgb, var(--article-accent) 5%, white);
+}
+
+.courseSale li {
+  font-size: .875rem;
+  line-height: 1.45;
+}
+
+.courseSale li + li {
+  border-top: 1px solid #d7e5df;
+}
+
+.courseSale li a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .35rem .75rem;
+  min-height: 44px;
+  padding: .25rem .15rem;
+  color: var(--article-accent);
+  text-decoration: none;
+}
+
+.courseSale li a > span:first-child {
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.courseSale li a:hover > span:first-child,
+.courseSale li a:focus-visible > span:first-child {
+  text-decoration-thickness: 2px;
+}
+
+.udemyExternalIcon {
+  display: inline-block;
+  vertical-align: -.1em;
+  width: .875rem;
+  height: .875rem;
+  flex: none;
+  background: currentColor;
+  mask: url("/images/blog/udemy-chatgpt-work-course-comparison/external-link.svg") center / contain no-repeat;
+}
+
+.courseSalePrices {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  display: grid;
+  grid-template-columns: auto auto 5ch;
+  align-items: baseline;
+  justify-content: end;
+  gap: .35rem;
+}
+
+.courseSale s {
+  display: block;
+  color: #48635b;
+  font-size: .75rem;
+}
+
+.courseSale strong {
+  font-size: 1rem;
+}
+
+.courseSale b {
+  color: var(--article-accent);
+  text-align: right;
+}
+.udemyCourse {
+  margin: 1.65rem 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid #ccd8d5;
+}
+
+.udemyCourseCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: .9rem 1.25rem;
+  padding: 0;
+}
+
+.udemyCourseHeading {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+}
+
+.udemyCourseHeading h2 {
+  margin: 0;
+  color: var(--article-hero);
+  font-size: 1.2rem;
+  font-weight: 750;
+  line-height: 1.4;
+  scroll-margin-top: 6rem;
+}
+
+.udemyCourseCard img {
+  width: 7.5rem;
+  height: auto;
+  border-radius: .45rem;
+}
+
+.udemyCourseCard dl {
+  margin: 0;
+}
+
+.udemyCourseCard dl div {
+  display: grid;
+  gap: .1rem;
+  padding: .45rem 0;
+  line-height: 1.5;
+}
+
+.udemyCourseCard dl div + div {
+  border-top: 1px solid #edf2ef;
+}
+
+.udemyCourseCard dt {
+  color: var(--article-hero);
+  font-weight: 700;
+  font-size: .9375rem;
+}
+
+.udemyCourseCard dd {
+  margin: 0;
+  font-size: 1rem;
+  color: #162d29;
+  line-height: 1.6;
+}
+
+.udemyCourseJump {
+  margin-block: 1.15rem .75rem;
+  padding: 0;
+}
+
+.udemyCourseJump h2 {
+  margin: 0 0 .55rem;
+  padding: 0;
+  color: var(--article-hero);
+  font-size: 1.18rem;
+  font-weight: 750;
+  scroll-margin-top: 5rem;
+}
+
+.udemyCourseJump ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #e1e7e5;
+}
+
+.udemyCourseJump li + li {
+  border-top: 1px solid #e1e7e5;
+}
+
+.udemyCourseJump a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .2rem 1rem;
+  padding: .65rem .2rem;
+  min-height: 44px;
+  color: var(--article-hero);
+}
+
+.udemyCourseJump a strong {
+  color: var(--article-hero);
+}
+
+.udemyJumpCourse {
+  display: grid;
+  gap: .15rem;
+  min-width: 0;
+  font-size: .875rem;
+}
+
+.udemyJumpCourse > span {
+  color: var(--article-accent);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.udemyCourseJump a small {
+  color: #526360;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.udemyCourseAction {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem 1rem;
+  border-top: 1px solid #d7e4e0;
+  padding-top: .7rem;
+}
+
+.udemyCourseAction p {
+  margin: 0;
+}
+
+.udemyCourseHeading .udemyPurchaseReason {
+  margin: .22rem 0 0;
+  color: var(--article-hero);
+  line-height: 1.55;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.udemyCourseAction strong {
+  font-size: 1.125rem;
+}
+
+.udemyCourseAction span {
+  color: var(--article-accent);
+  font-weight: 700;
+}
+
+.udemyCourseAction a {
+  flex: 0 1 auto;
+}
+
+.udemyCourseDetails {
+  margin-top: .45rem;
+}
+
+.udemyCourseDetails summary {
+  width: fit-content;
+  padding: .45rem 0;
+  color: var(--article-accent);
+  cursor: pointer;
+}
+
+@media (min-width: 900px) {
+  .udemyCourseCard dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .udemyCourseCard dl div {
+    align-content: start;
+    gap: .3rem;
+  }
+
+  .udemyCourseCard dl div + div {
+    border-top: 0;
+    border-left: 1px solid #edf2ef;
+    padding-left: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .udemyCourseJump a {
+    padding-block: .55rem;
+  }
+
+  .courseSale li a {
+    gap: .35rem;
+  }
+
+  .courseSalePrices {
+    font-size: .75rem;
+  }
+
+  .courseSale strong {
+    font-size: .875rem;
+  }
+
+  .courseSale s {
+    font-size: .6875rem;
+  }
+
+  .udemyCourseCard {
+    grid-template-columns: 1fr;
+    gap: .6rem;
+  }
+
+  .udemyCourseCard img {
+    width: min(6rem, 34%);
+  }
+
+  .udemyCourseHeading h2 {
+    font-size: 1.125rem;
+  }
+
+  .udemyCourseCard dl div {
+    font-size: .9375rem;
+  }
+
+  .udemyCourseAction {
+    grid-column: 1;
+  }
+
+  .udemyCourseAction a {
+    width: 100%;
   }
 }
