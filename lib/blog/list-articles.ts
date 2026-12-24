@@ -40,7 +40,7 @@ export async function loadBlogIndexArticles(
   const pageSlugs = sortedSlugs.slice(start, start + BLOG_PAGE_SIZE);
 
   const articles = await Promise.all(
-    pageSlugs.map(async (slug) => {
+    pageSlugs.map(async (slug): Promise<BlogIndexArticle> => {
       const post = await loadPost(slug);
       return {
         slug,

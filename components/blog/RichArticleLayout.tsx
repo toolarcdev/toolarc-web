@@ -10,11 +10,13 @@ import {
 type RichArticleLayoutProps = {
   tocItems: TocItem[];
   children: ReactNode;
+  showAffiliateRail?: boolean;
 };
 
 export function RichArticleLayout({
   tocItems,
   children,
+  showAffiliateRail = true,
 }: RichArticleLayoutProps) {
   return (
     // items-start だと aside が TOC 高さに縮み sticky が効かない → 既定の stretch を使う
@@ -26,7 +28,7 @@ export function RichArticleLayout({
           <div className="min-h-0 flex-1 overflow-y-auto pr-1">
             <StickyTOC items={tocItems} />
           </div>
-          <RailAffiliateSlot />
+          {showAffiliateRail && <RailAffiliateSlot />}
         </div>
       </aside>
     </div>

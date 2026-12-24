@@ -67,6 +67,12 @@ TOPはA系の誌面型を基準とする。全幅の濃い青緑の紹介帯と�
 
 - `article-glossary:start/end` は本文中の短い用語説明に使う。`.smallPrint` の字級と行間を使い、情報マーク・左罫線・淡い背景で区別する。字級と行間は免責・出典および広告ラベルと共通。灰緑色は免責・出典と広告ラベルに適用する。
 
+### Udemy講座比較の表示
+
+- `UdemyPreviewBody` が対象記事の用途別ガイド、講座の要点、価格、詳細の開閉を描画する。用語説明は共通の `article-glossary` を使い、記事内で配色と定義列を調整する。
+- 購入ボタンは共通の `CtaButton` の `article-accent` を指定する。色は記事共通の `--article-accent` と `--article-hero` を使う。`.udemyCourseAction` は価格との並びと狭い画面でのボタン幅を担当する。
+- `.courseSale h2` がセール見出しの余白を指定する。`.courseSaleHeading` は外側の配置を担当する。過去のセール見本と切り替えは開発環境限定。
+
 ### おすすめ表・検算表と画像説明
 
 - article-recommendations:start/endで囲んだ表は、左に用途、右におすすめと理由を置く2列構成とする。600px以下では縦並びとし、見出しは支援技術向けに保持する。多列の数値比較表へそのまま流用しない。
