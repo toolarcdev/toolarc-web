@@ -22,7 +22,6 @@ import { resolveArticleEndNav } from "@/lib/blog/resolve-article-end-nav";
 import { shouldShowStickyToc } from "@/lib/blog/should-show-toc";
 import { splitNextReadSection } from "@/lib/blog/split-next-read-section";
 import { blogSlugs, isBlogSlug, udemyPreviewSlug, type BlogSlug } from "@/lib/blog/posts";
-import { udemyPreviewOffers } from "@/lib/blog/udemy-sale-preview";
 import { getSeriesForPost, isSpokePost } from "@/lib/series/series";
 
 type PageProps = {
@@ -150,33 +149,9 @@ export default async function BlogPostPage({ params, searchParams }: PageProps) 
     image: ogImageUrl,
   };
 
-  const udemySalePanel = showSalePreview ? (
-        <aside aria-labelledby="udemy-preview-sale" className={styles.courseSale}>
-          <div className={styles.courseSaleHeading}>
-            <h2 id="udemy-preview-sale">セール中 <span>残り21時間</span></h2>
-          </div>
-          <ul>
-            {udemyPreviewOffers.map(({ slug: course, name, regularPrice, salePrice, discount, impactUrl }) => (
-              <li key={course}>
-                <a href={impactUrl} target="_blank" rel="sponsored noopener noreferrer">
-                  <span>
-                    {name} <span className={styles.udemyExternalIcon} aria-hidden="true" />
-                    <span className="sr-only">をUdemyで見る（広告・別タブ）</span>
-                  </span>
-                  <span className={styles.courseSalePrices}>
-                    <s aria-label={`通常料金 ${regularPrice}`}>{regularPrice}</s>
-                    <strong>{salePrice}</strong>
-                    <b>{discount}%OFF</b>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </aside>
-  ) : null;
   const article = (
     <div className={`article${isHandsOn ? " article--hands-on" : ""}${isUdemyArticle ? ` ${styles.udemyPreview}` : ""}`}>
-      {isUdemyArticle ? <UdemyPreviewBody content={articleContent} imageBasePath={post.imageBasePath} sale={showSalePreview} salePanel={udemySalePanel} /> : <ArticleBody
+      {isUdemyArticle ? <UdemyPreviewBody content={articleContent} imageBasePath={post.imageBasePath} sale={showSalePreview} /> : <ArticleBody
         content={articleContent}
         imageBasePath={post.imageBasePath}
         slug={slug}

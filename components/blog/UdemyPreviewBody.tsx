@@ -1,17 +1,17 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
 import { CtaButton } from "@/components/affiliate/CtaButton";
 import { ArticleBody } from "./ArticleBody";
 import styles from "./ArticlePage.module.css";
 import { headingToId } from "@/lib/blog/heading-id";
 import { renderUdemyPreview } from "@/lib/blog/udemy-sale-preview";
 import { udemyPreviewSlug } from "@/lib/blog/posts";
+import { UdemyCoursePrice, UdemySalePanel, UdemySaleProvider } from "./UdemySale";
+import { udemySaleObservations } from "@/lib/blog/udemy-sale-observations";
 
-export function UdemyPreviewBody({ content, imageBasePath, sale, salePanel }: {
+export function UdemyPreviewBody({ content, imageBasePath, sale }: {
   content: string;
   imageBasePath: string;
   sale: boolean;
-  salePanel: ReactNode;
 }) {
   const sections = renderUdemyPreview(content, sale);
   const courses = sections.filter((section) => section.kind === "course");
@@ -20,7 +20,7 @@ export function UdemyPreviewBody({ content, imageBasePath, sale, salePanel }: {
   const hasGuide = courses.length === goals.length && comparison &&
     sections.some((section) => section.kind === "markdown" && section.content.includes("](course-summary-neutral.png)"));
 
-  return sections.map((section, index) => {
+  const body = sections.map((section, index) => {
     const markdown = (body: string) => (
       <ArticleBody content={body} imageBasePath={imageBasePath} slug={udemyPreviewSlug} />
     );
@@ -47,12 +47,12 @@ export function UdemyPreviewBody({ content, imageBasePath, sale, salePanel }: {
                 ))}
               </ul>
             </nav>
-            {salePanel}
+            <UdemySalePanel />
             {markdown(section.content.slice(end))}
           </div>
         );
       }
-      return <div key={index}>{!hasGuide && index === 0 && salePanel}{markdown(section.content)}</div>;
+      return <div key={index}>{!hasGuide && index === 0 && <UdemySalePanel />}{markdown(section.content)}</div>;
     }
     if (section.kind === "comparison") {
       const body = hasGuide ? section.content.split(/\r?\n/).slice(1).join("\n") : section.content;
@@ -77,11 +77,7 @@ export function UdemyPreviewBody({ content, imageBasePath, sale, salePanel }: {
             <div><dt>受講条件</dt><dd>{offer.requirements}</dd></div>
           </dl>
           <div className={styles.udemyCourseAction}>
-            {sale ? (
-              <p>セール価格 <strong>{offer.salePrice}</strong> <span>{offer.discount}%OFF</span></p>
-            ) : (
-              <p>確認時の単品価格 <strong>{offer.regularPrice}</strong></p>
-            )}
+            <UdemyCoursePrice slug={offer.slug} regularPrice={offer.regularPrice} />
             <CtaButton
               href={offer.impactUrl}
               target="_blank"
@@ -100,4 +96,5 @@ export function UdemyPreviewBody({ content, imageBasePath, sale, salePanel }: {
       </section>
     );
   });
+  return <UdemySaleProvider observations={udemySaleObservations} preview={sale}>{body}</UdemySaleProvider>;
 }
